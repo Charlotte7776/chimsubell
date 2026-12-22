@@ -1,0 +1,4 @@
+/* 11-23 시민 제보 사진 AI 판독 */
+.attachment-item{display:flex;flex-direction:column;gap:6px;align-items:flex-start;max-width:320px}
+.attachment-item .attachment-judge{display:inline-flex;align-items:center;gap:5px;font-size:13px;padding:5px 10px}
+.attachment-item .shelter-cctv-result,.attachment-item .shelter-cctv-note{margin:0;font-size:13px}

@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "layers": [
+    {
+      "file": "flood.geojson",
+      "kind": "flood",
+      "crs": "EPSG:4326",
+      "defaults": {
+        "eventId": "synthetic-geoje-validation",
+        "areaId": "gohyeon-test",
+        "region": "geoje",
+        "source": "RainPath 합성 동작 시험",
+        "license": "시험용 자체 생성",
+        "verified": true,
+        "synthetic": true,
+        "timePrecision": "exact"
+      }
+    },
+    {
+      "file": "dry.geojson",
+      "kind": "dry",
+      "crs": "EPSG:4326",
+      "defaults": {
+        "eventId": "synthetic-geoje-validation",
+        "areaId": "gohyeon-test",
+        "region": "geoje",
+        "source": "RainPath 합성 동작 시험",
+        "license": "시험용 자체 생성",
+        "verified": true,
+        "synthetic": true,
+        "timePrecision": "exact"
+      }
+    },
+    {
+      "file": "closures.geojson",
+      "kind": "closure",
+      "crs": "EPSG:4326",
+      "defaults": {
+        "eventId": "synthetic-geoje-validation",
+        "areaId": "gohyeon-test",
+        "region": "geoje",
+        "source": "RainPath 합성 동작 시험",
+        "license": "시험용 자체 생성",
+        "verified": true,
+        "synthetic": true,
+        "timePrecision": "exact"
+      }
+    },
+    {
+      "file": "roads.geojson",
+      "kind": "road",
+      "crs": "EPSG:4326",
+      "defaults": {
+        "eventId": "synthetic-geoje-validation",
+        "areaId": "gohyeon-test",
+        "region": "geoje",
+        "source": "RainPath 합성 동작 시험",
+        "license": "시험용 자체 생성",
+        "verified": true,
+        "synthetic": true,
+        "timePrecision": "exact"
+      }
+    },
+    {
+      "file": "observations.csv",
+      "kind": "observation",
+      "crs": "EPSG:4326",
+      "defaults": {
+        "eventId": "synthetic-geoje-validation",
+        "areaId": "gohyeon-test",
+        "region": "geoje",
+        "source": "RainPath 합성 동작 시험",
+        "license": "시험용 자체 생성",
+        "verified": true,
+        "synthetic": true,
+        "timePrecision": "exact"
+      }
+    }
+  ]
+}

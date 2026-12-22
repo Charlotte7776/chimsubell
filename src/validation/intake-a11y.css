@@ -1,0 +1,16 @@
+/* Keep file intake and keyboard controls usable in a narrow/200% enlarged view. */
+.validation-page{min-width:0;overflow-x:clip;container-type:inline-size}
+.validation-page .lab-import label{flex:1 1 200px;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.validation-page .lab-import input{font-size:14px;min-height:44px;width:100%}
+.validation-page .lab-heading>div{flex-wrap:wrap;max-width:100%}
+.validation-page .lab-card small{display:block;overflow-wrap:anywhere;font-size:13px;line-height:1.7;color:#486176}
+.validation-page .lab-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.validation-page .lab-metrics article{min-width:0;overflow-wrap:anywhere}
+.validation-page :is(button,select,summary){min-height:44px}
+.validation-page :is(input,select,summary,.lab-table):focus-visible{outline:3px solid #2867b2;outline-offset:3px}
+.validation-page .lab-table{max-width:100%}
+.validation-page .lab-table caption{text-align:left;font-weight:650;margin-bottom:10px;color:#405d75}
+.validation-page .lab-run-state{font-size:14px;color:#405d75;overflow-wrap:anywhere}
+@media(max-width:1000px){.validation-page .lab-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:280px){.validation-page .lab-metrics{grid-template-columns:minmax(0,1fr)}.validation-page .lab-card{padding:12px}.validation-page nav{gap:12px}}
+@container(max-width:200px){.validation-page .lab-metrics{grid-template-columns:minmax(0,1fr)}}

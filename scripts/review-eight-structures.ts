@@ -1,0 +1,10 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';
+import fixtures from '../tests/fixtures/held-structures.json';
+import {validatePublicStructure,type StructureKind} from '../src/server/publicStructureValidation';
+import {reviewStructureConflict} from '../src/server/structureConflictReview';
+const out='../../../output/evidence-quality-20261022';
+const held=fixtures.filter(f=>validatePublicStructure(f.kind as StructureKind,f.raw,f.source).stagingStatus==='held');assert.equal(held.length,8);
+const items=held.map(f=>({name:f.raw['시설명' as keyof typeof f.raw]??f.raw['육교명' as keyof typeof f.raw],kind:f.kind,sourceUrl:f.source.url,...reviewStructureConflict(f.raw,f.source,'2026-10-22')}));
+assert(items.every(r=>r.conflict&&!r.riskScoreUseAllowed&&r.selectedOperationalRegion===null));
+fs.writeFileSync(out+'/eight-structure-review.json',JSON.stringify(items,null,2));
+console.log(JSON.stringify({reviewed:items.length,resolved:0,held:8,independentScopesSeparated:true,operationalUseAllowed:false}));

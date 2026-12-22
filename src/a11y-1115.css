@@ -1,0 +1,169 @@
+/* 2026-11-15 접근성 점검 반영(11_본선준비/접근성점검_20261115). 배치·카드 틀·버튼 위치·색의 느낌은 그대로 둔다.
+   ② 좁은 폭(200% 확대 ≒ 폭 320px 이하)에서만 줄바꿈해 가로 넘침을 없앤다.
+   ③ 화면 아래 알림 띠가 마지막 버튼을 가리지 않게 스크롤 끝에 여백을 둔다.
+   ④ 작은 회색 안내 글씨를 같은 색 계열에서 한 단계 진하게(명도 대비 4.5:1 이상).
+   ⑤ 제보 동의 체크박스를 키우고, 입력칸 초점 테두리를 항상 보이게 한다. */
+
+/* ③ 알림 띠(position:fixed) 높이만큼 스크롤 끝 여백 */
+/* 화면마다 스크롤하는 상자가 달라서(mobile-screen·operations-content·senior-home·citizen-screen-frame) 끝에 빈 칸을 붙인다. */
+body:has(.danger-alarm-bar) :is(.citizen-screen-frame,.mobile-screen,.operations-content,.senior-home)::after{content:'';display:block;flex:none;height:128px}
+
+/* ④ 명도 대비 */
+.danger-alarm-settings>small{color:#566a7d}
+.app-shell .mobile-heading>.secondary-button{color:#4d6880}
+.app-shell .report-location>span>small{color:#4a5e74}
+.app-shell .muted-copy{color:#4f6274}
+.app-shell .report-screen section>small,.app-shell .operations-form section>small{color:#4a5f74}
+
+/* ⑤ 동의 체크박스(22px → 28px, 글자 포함 누르는 영역 44px 이상)와 입력칸 초점 테두리 */
+.app-shell .report-screen .consent-line{min-height:44px;padding:4px 0;cursor:pointer}
+.app-shell .report-screen .consent-line input{width:28px;height:28px;min-width:28px;min-height:28px;margin-top:0;flex:none}
+.app-shell :is(input,select,textarea):focus-visible,
+.app-shell .report-screen .consent-line:has(input:focus-visible){outline:3px solid #2159a8;outline-offset:3px}
+.app-shell input[type=file]:focus-visible{outline:3px solid #2159a8;outline-offset:3px}
+
+/* ② 200% 확대(좁은 폭)에서 넘침 없애기 */
+@media (max-width:320px){
+ .app-shell .citizen-brand-row{flex-wrap:wrap;padding-inline:8px;row-gap:4px}
+ .app-shell .citizen-brand-row button[aria-pressed]{white-space:normal;min-width:0;padding:4px 8px;font-size:13px}
+ .app-shell .citizen-brand-row button[aria-pressed] svg{width:22px;height:22px}
+ /* 위쪽 메뉴 5칸은 글자가 서로 겹치므로 좁은 폭에서만 3칸씩 두 줄(어르신 모드와 같은 방식) */
+ .app-shell .primary-navigation>div{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:2px}
+ .app-shell .primary-navigation button{min-width:0;min-height:52px}
+ .app-shell .primary-navigation button span{font-size:12px;white-space:normal;line-height:1.2}
+ .observation-line,.app-shell .senior-at-glance .observation-line{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
+ .observation-line>.observation-band{grid-column:1/-1}
+ .observation-line>strong{white-space:normal}
+ .observation-summary-time{overflow-wrap:anywhere}
+ .risk-evidence,.risk-evidence *{min-width:0;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+ .risk-evidence .evidence-heading{flex-wrap:wrap}
+ .location-introduction,.location-consent-dialog{padding:16px 12px;width:calc(100vw - 12px)}
+ .location-consent .introduction-brand,.location-introduction .introduction-brand{flex-wrap:wrap}
+ .location-introduction h2,.location-consent-dialog h2{font-size:20px;word-break:keep-all}
+ .danger-alarm-bar{flex-wrap:wrap;width:calc(100% - 12px);bottom:6px;padding:8px}
+ .danger-alarm-bar>div{flex:1 1 calc(100% - 32px)}
+ .danger-alarm-bar button{flex:1 1 auto;white-space:normal}
+ body:has(.danger-alarm-bar) :is(.citizen-screen-frame,.mobile-screen,.operations-content,.senior-home)::after{height:260px}
+}
+/* 2026-11-21 재점검: 사진 첨부 칸은 실제 입력(투명)이 초점을 받으므로, 감싼 칸에 초점 테두리를 그린다. */
+.attachment-picker:focus-within{outline:3px solid #2159a8;outline-offset:2px}
+/* 11-22 장애인 모드(접근성 설정): 보기 어려워요 / 듣기 어려워요 + 세부 설정 */
+.a11y-settings{margin-top:18px;padding-top:16px;border-top:1px solid #c9d6e2}
+.a11y-settings-lead{margin:0 0 12px;color:#3e576b;font-size:17px}
+.a11y-preset+.a11y-preset{margin-top:10px}
+.a11y-detail{margin-top:12px;border:1px solid #c9d6e2;border-radius:12px;padding:4px 12px;background:#fff}
+.a11y-detail>summary{min-height:48px;display:flex;align-items:center;font-weight:700;font-size:18px;cursor:pointer}
+.a11y-feature{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px;border-top:1px solid #e3eaf1;font-size:18px;cursor:pointer}
+.a11y-feature input{width:26px;height:26px;flex:none;accent-color:#075985}
+.a11y-feature:has(input:focus-visible),.a11y-detail>summary:focus-visible{outline:3px solid #075985;outline-offset:2px}
+.a11y-detail-note{font-size:15px;color:#405b70;margin:8px 0}
+/* 11-22 2차: 장애인 모드 큰 스위치(어르신 모드 카드와 같은 모양), 켜면 도움 고르기가 열림 */
+.a11y-master{background:#eef5ff;border-color:#7fa7d9}
+.a11y-choices{margin:6px 0 0 14px;padding-left:12px;border-left:4px solid #b9d0ee}
+.senior-a11y-entry{margin:14px 0 8px;border:1px solid #9bb2c5;border-radius:12px;background:#fff;padding:12px}
+.senior-a11y-entry .a11y-settings{margin-top:0;padding-top:0;border-top:0}
+.senior-a11y-entry,.a11y-settings,.a11y-settings :is(strong,summary,p,label){color:#243B53;opacity:1}
+.a11y-settings .display-mode-status{font-size:17px}
+.a11y-vibe-preview{border-top:1px solid #e3eaf1;padding:10px 0}
+.a11y-vibe-preview>strong{display:block;font-size:18px;margin-bottom:8px}
+.a11y-vibe-preview>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.a11y-vibe-preview button{min-height:48px;border:2px solid #7fa7d9;border-radius:10px;background:#eef5ff;color:#16324f;font-weight:700;font-size:16px}
+.a11y-vibe-preview button:focus-visible{outline:3px solid #075985;outline-offset:2px}
+.a11y-vibe-preview small{display:block;margin-top:8px;font-size:15px;color:#405b70}
+/* 글자 크기 100~200% */
+.text-scale-control{margin-top:18px;padding-top:14px;border-top:1px solid #c9d6e2}
+.text-scale-control>strong{display:flex;justify-content:space-between;font-size:22px;margin-bottom:10px;color:#243B53}
+.text-scale-control>strong span{font-size:18px;color:#1d4d86}
+.text-scale-options{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.text-scale-options button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;border:2px solid #9bb2c5;border-radius:10px;background:#fff;color:#243B53;font-weight:700;font-size:13px;padding:2px}
+.text-scale-options button span{line-height:1.1;font-weight:800}
+.text-scale-options button[aria-pressed="true"]{background:#1d4d86;border-color:#1d4d86;color:#fff}
+.text-scale-options button:focus-visible{outline:3px solid #075985;outline-offset:2px}
+/* 글자 크기 적용: 화면을 확대하지 않고 글자만 키운다(휴대폰 크롬·안드로이드 앱 화면의 text-size-adjust). 머리글·메뉴는 그대로. */
+html[data-text-scale="125"] #citizen-content{-webkit-text-size-adjust:125%;text-size-adjust:125%}
+html[data-text-scale="150"] #citizen-content{-webkit-text-size-adjust:150%;text-size-adjust:150%}
+html[data-text-scale="175"] #citizen-content{-webkit-text-size-adjust:175%;text-size-adjust:175%}
+html[data-text-scale="200"] #citizen-content{-webkit-text-size-adjust:200%;text-size-adjust:200%}
+/* 150% 이상: 좁아진 본문에 맞춰 두 칸 이상 배치를 줄인다 */
+html:is([data-text-scale="150"],[data-text-scale="175"],[data-text-scale="200"]) #citizen-content :is(.home-header-actions,.home-secondary-actions,.e119-buttons){display:grid;grid-template-columns:1fr!important}
+html:is([data-text-scale="150"],[data-text-scale="175"],[data-text-scale="200"]) #citizen-content .senior-tiles-3{grid-template-columns:1fr!important}
+html:is([data-text-scale="150"],[data-text-scale="175"],[data-text-scale="200"]) #citizen-content .text-scale-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+html:is([data-text-scale="150"],[data-text-scale="175"],[data-text-scale="200"]) #citizen-content .senior-mode-toggle{flex-wrap:wrap}
+html:is([data-text-scale="150"],[data-text-scale="175"],[data-text-scale="200"]) #citizen-content .senior-mode-toggle>span:nth-child(2){flex-basis:calc(100% - 120px)}
+html:is([data-text-scale="150"],[data-text-scale="175"],[data-text-scale="200"]) #citizen-content .home-weather article{display:flex!important;flex-wrap:wrap;align-items:baseline;gap:4px 12px;height:auto!important}
+html:is([data-text-scale="150"],[data-text-scale="175"],[data-text-scale="200"]) #citizen-content .home-weather article>*{position:static!important;grid-column:auto!important}
+html:is([data-text-scale="175"],[data-text-scale="200"]) #citizen-content .senior-mode-toggle .toggle-icon{display:none}
+html:is([data-text-scale="175"],[data-text-scale="200"]) #citizen-content .senior-mode-toggle>span:nth-child(2){flex-basis:calc(100% - 50px)}
+/* 더보기 상시 긴급 신고 */
+.more-emergency{background:#fff;border:1px solid #e3b4b0;border-radius:14px;padding:12px 14px;margin:12px 0}
+.more-emergency h2{margin:0;font-size:19px;color:#8c1d18}
+/* 119 전화 + 문자 신고 */
+.emergency-119{margin:12px 0}
+.e119-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.e119-buttons a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:52px;border-radius:12px;font-weight:800;font-size:18px;text-decoration:none;text-align:center;padding:6px}
+.e119-call{background:#B3261E;color:#fff}
+.e119-sms{background:#fff;color:#8c1d18;border:2px solid #B3261E}
+.e119-buttons a:focus-visible{outline:3px solid #075985;outline-offset:3px}
+.e119-note{display:block;margin-top:6px;font-size:15px;color:#405b70}
+/* 듣기 어려워요: 위험·경계일 때 깜빡임 대신 굵은 고정 테두리와 큰 상태 문구(위험 빨강, 경계 노랑 — 신호등 색과 같게) */
+.a11y-hearing :is(.current-situation,.senior-status).elevated{box-shadow:inset 0 0 0 6px #B3261E}
+.a11y-hearing .current-situation.elevated[data-light="경계"],.a11y-hearing .senior-status.elevated.level-경계{box-shadow:inset 0 0 0 6px #C98A00}
+.a11y-hearing .current-situation.elevated h2{font-size:30px}
+.a11y-hearing .senior-status.elevated .senior-headline{font-size:36px}
+/* 보기 어려워요: 11-24 사용자 의견 — 모든 칸에 굵은 검은 테두리·대비 필터를 씌우니 너무 정신없었다.
+   켜도 화면 모양은 꺼진 때와 같게 두고, 큰 글자(150%)·읽어 주기만 바꾼다. */
+
+/* 11-23 자동 읽기 실패 안내 */
+.senior-speech-missed{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#FFF4D6;color:#5C4400;font-size:15px;line-height:1.45}
+/* 11-23 큰 글자에서 낱글자로 끊기지 않게(화/면, 어려워/요) */
+.senior-mode-toggle :is(strong,span){word-break:keep-all;overflow-wrap:break-word}
+/* 11-23 인터넷 끊김 알림 */
+.offline-banner{margin:8px 12px 0;padding:10px 12px;border-radius:10px;border-left:6px solid #C98A00;background:#FFF4D6;color:#4A3600;font-size:15px;font-weight:600;line-height:1.45}
+/* 11-23 홍수위험지도 침수 예상 구역 한 줄 */
+.current-flood-line{margin:6px 0 0;padding:6px 10px;border-radius:8px;background:#EAF3FC;color:#17364B;font-size:14px;font-weight:600;line-height:1.4}
+
+/* 11-23 어르신용 재난문자 쉬운 말 */
+.easy-alert{margin:10px 0 6px;padding:10px 12px;border-radius:10px;background:#fff7ed;border:2px solid #fdba74;text-align:left}
+.easy-alert[data-act="대피"]{background:#fef2f2;border-color:#f87171}
+.easy-alert-ko{margin:0;font-size:1.25em;font-weight:800;line-height:1.45;color:#1f2937;word-break:keep-all}
+.easy-alert-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.easy-alert-meta small{color:#6b7280;font-size:.8em}
+.easy-alert-meta button{margin-left:auto;border:1px solid #d1d5db;background:#fff;border-radius:999px;padding:3px 10px;font-size:.85em;font-weight:700;cursor:pointer}
+.easy-alert-meta button[aria-pressed="true"]{background:#1f2937;color:#fff;border-color:#1f2937}
+.easy-alert-en{margin:8px 0 0;font-size:1em;line-height:1.45;color:#111827}
+.easy-alert-en small{color:#6b7280;font-size:.8em}
+.alert-easy-line{display:block;margin:4px 0;font-weight:700;word-break:keep-all}
+/* 11-23 도보 경로 침수 검사 */
+.walk-check{margin:10px 0}
+.walk-check-run{width:100%;display:flex;align-items:center;justify-content:center;gap:6px}
+.walk-check-result{border-radius:12px;padding:12px 14px;border:2px solid #d1d5db;background:#f9fafb;word-break:keep-all}
+.walk-check-result h4{margin:0 0 4px;font-size:1.05em}
+.walk-check-meta{margin:0 0 8px;color:#4b5563;font-size:.9em}
+.walk-check-findings{margin:0 0 8px;padding-left:0;list-style:none}
+.walk-check-findings li{margin:4px 0;line-height:1.4}
+.walk-finding-block{font-weight:800;color:#991b1b}
+.walk-finding-caution{font-weight:700;color:#92400e}
+.walk-check-blocked{border-color:#dc2626;background:#fef2f2}
+.walk-check-caution{border-color:#f59e0b;background:#fffbeb}
+.walk-check-ok{border-color:#16a34a;background:#f0fdf4}
+.walk-check-advice{margin:6px 0;color:#991b1b}
+.walk-check-result details{margin-top:6px;font-size:.88em;color:#374151}
+/* 12-03 회피 경로 안내 */
+.route-detour-banner{display:flex;flex-direction:column;gap:2px;margin:8px 0;padding:10px 12px;border-radius:12px;border:2px solid #2563eb;background:#eff6ff;color:#1e3a8a;word-break:keep-all}
+.route-detour-banner span{font-size:.92em}
+/* 12-07 계단 없는 길(휠체어·유모차) */
+/* 12-07 사용자: 글 대신 그림 — 켜고 끄는 단추 모양 */
+.walk-check-stairs{display:inline-flex;align-items:center;gap:8px;min-height:48px;margin:6px 0;padding:6px 14px 6px 10px;border:2px solid #cbd5e1;border-radius:999px;background:#fff;font-weight:800;font-size:1.05em;color:#334155;cursor:pointer}
+.walk-check-stairs.on{border-color:#1D6FD1;background:#EAF3FF;color:#0b4a99}
+.walk-check-stairs input{width:22px;height:22px;flex:none;accent-color:#1D6FD1}
+.walk-check-stairfree{display:inline-flex;align-items:center;gap:6px;margin:4px 0 8px;padding:6px 12px 6px 8px;border-radius:999px;background:#ecfdf5;border:2px solid #059669;color:#065f46;font-weight:800}
+.walk-check-stairfree.left{background:#fff7ed;border-color:#ea580c;color:#9a3412}
+.route-detour-turns ol{margin:6px 0 4px;padding-left:1.4em}
+.route-detour-turns li{margin:2px 0}
+.walk-check-result .link-button{margin-top:6px;background:none;border:0;color:#1d4ed8;text-decoration:underline;cursor:pointer;padding:0}
+/* 12-07 도보 검사 결과 소리로 듣기(장애인 모드) */
+.walk-check-speech{margin:0 0 8px}
+/* 12-07 관제 담당자가 올린 단계: 신호등 아래 한 줄(누가 확인했는지·언제까지) */
+.current-operator-line{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;padding:5px 12px;border-radius:999px;background:#7f1d1d;color:#fff;font-weight:800;font-size:15px;word-break:keep-all}
+.current-situation[data-light="경계"] .current-operator-line{background:#9a3412}
+.current-situation[data-light="주의"] .current-operator-line{background:#854d0e}

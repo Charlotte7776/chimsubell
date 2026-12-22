@@ -1,0 +1,15 @@
+/* 11-19 2단계 위험 판단: 기존 신호등 카드 안에서 표시(한 화면 원칙).
+   근거 줄은 기존 안내 줄(.current-caution)과 같은 글꼴을 쓰고, 접이식은 기존 상태 줄(.current-flags-line)만큼 작게 둔다. */
+.current-situation.alert-checked.level-prepare{border-color:#d9a441}
+.current-situation .current-brief{margin:0}
+.alert-check-details{margin:0;font-size:12px;line-height:1.4;color:#52677d}
+.alert-check-details summary{cursor:pointer;display:inline-block;line-height:22px;font-weight:600}
+.alert-check-details summary:focus-visible{outline:3px solid #2159a8;outline-offset:2px}
+.alert-check-details p{margin:2px 0 0}
+.alert-check-details ul{margin:2px 0 0;padding-left:16px}
+.alert-check-details time{font-weight:600;margin-right:4px}
+.current-situation.elevated .current-brief,.current-situation.elevated .alert-check-details{text-align:center}
+/* 2단계 판단 '주의'도 위험과 같이 가운데 정렬 */
+.current-situation.alert-checked.level-prepare .current-situation-heading{justify-content:center!important;gap:8px}
+.current-situation.alert-checked.level-prepare .current-action,.current-situation.alert-checked.level-prepare .current-brief,.current-situation.alert-checked.level-prepare .alert-check-details{text-align:center}
+.senior-status .alert-check-details{font-size:15px}

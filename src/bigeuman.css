@@ -1,0 +1,88 @@
+/* 비그만 brand layer. Presentation only; source/decision and consent behavior remain separate. */
+:root{--brand-blue:#1d6fd1;--brand-ink:#243b53;--brand-sky:#eaf3ff;--brand-line:#c9d9e9;--brand-warm:#fff9e9;--brand-red:#b3261e;--brand-green:#157347}
+.app-shell{color:var(--brand-ink);box-shadow:0 12px 70px #243b5320!important}
+.bigeuman-pictogram,.bigeuman-brand-mark{flex:none;overflow:visible;vertical-align:middle}
+.app-shell .citizen-header{background:#fff;border-bottom:1px solid var(--brand-line);box-shadow:0 4px 18px #243b5307;padding-top:max(8px,env(safe-area-inset-top))}
+.app-shell .citizen-brand-row{padding:3px 18px 10px;gap:12px;min-height:65px}
+.app-shell .citizen-brand-row button:first-child{gap:8px;font-size:28px;letter-spacing:-1.6px;font-family:'Hancom MalangMalang','Malgun Gothic',sans-serif;font-weight:900}
+.app-shell .citizen-brand-row button[aria-pressed]{min-height:48px;padding:6px 11px;gap:8px;background:var(--brand-warm);border:1.5px solid #e2d5b0;border-radius:16px;color:var(--brand-ink);font-size:14px;font-weight:750;white-space:nowrap}
+.app-shell .citizen-brand-row button[aria-pressed=true]{background:var(--brand-sky);border-color:#a8c6eb}
+.app-shell .citizen-brand-row button[aria-pressed] svg{width:32px;height:32px}
+.app-shell .primary-navigation{padding:0 12px 10px;background:#fff}
+.app-shell .primary-navigation>div{gap:4px}
+.app-shell .primary-navigation button{min-height:72px;border-radius:16px;padding:8px 2px;color:#425970;border:1.5px solid transparent}
+.app-shell .primary-navigation button[aria-current=page]{background:var(--brand-sky);border-color:#93b7e5;box-shadow:inset 0 -3px var(--brand-blue);color:#174d91}
+.app-shell .primary-navigation button span{font-size:14px;font-weight:750}
+.app-shell .primary-navigation button svg{width:28px;height:28px}
+.app-shell .home-screen,.app-shell .senior-home{background:#f4f7fb}
+.app-shell .home-topbar{background:#fff;padding:18px 20px 14px;gap:12px;border-bottom:1px solid #e3eaf1}
+.app-shell .home-location-button{min-height:55px;text-align:left}
+.app-shell .home-brand-line{margin-left:42px;color:#52677d}
+.app-shell .location-kind{font-size:13px;color:#52677d}
+.app-shell .home-address{display:flex;align-items:center;gap:9px;font-size:21px;line-height:1.5;font-weight:800;color:var(--brand-ink);overflow-wrap:anywhere}
+.app-shell .home-header-actions{gap:8px}
+.app-shell .home-header-actions button{background:#f4f7fb;color:#425970;border:1px solid #d9e3ee;min-height:44px;font-size:13px;border-radius:12px;flex:1}
+.app-shell .home-compact .home-content{padding:20px;gap:18px}
+.app-shell .home-page-heading h1{font-size:24px;font-weight:850;letter-spacing:-.8px}
+.app-shell .home-page-heading p{display:block!important;font-size:15px;color:#52677d;line-height:1.6;margin-top:4px}
+.app-shell .area-map-preview{border:1.5px solid #bdcfe3;border-radius:22px;box-shadow:0 6px 18px #243b5309}
+.app-shell .area-map-heading{padding:12px 14px;background:#fff;gap:10px}
+.app-shell .area-map-heading h2{font-size:19px;color:var(--brand-ink);gap:9px}
+.app-shell .area-map-heading button{background:var(--brand-blue);border-radius:12px;padding:8px 12px;color:white;min-height:44px;font-size:14px}
+.app-shell .area-map-canvas{height:300px}
+.app-shell .area-map-preview>p{color:#425970;background:#f8fbff;font-size:14px;padding:12px 15px;line-height:1.65}
+.app-shell .home-task-grid{gap:12px}
+.app-shell .home-task-grid button{background:white;border:1.5px solid #cbd8e6;border-radius:20px;align-items:flex-start;text-align:left;padding:18px;gap:10px;box-shadow:0 3px 10px #243b5305}
+.app-shell .home-task-grid strong{font-size:18px;color:var(--brand-ink)}
+.app-shell .home-task-grid span{font-size:14px;line-height:1.6;color:#52677d}
+.app-shell .map-priority-warning{padding:16px;background:#fff2ee;border:1.5px solid #dc9c93;border-radius:18px;color:#8b201b;font-weight:800;font-size:20px;line-height:1.6}
+.app-shell .home-demo-notice,.app-shell .senior-demo-notice{background:#fff5dc;border:1px solid #d6b75c;color:#73510a;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6}
+.app-shell .mobile-footnote{color:#52677d;font-size:14px;line-height:1.7}
+.app-shell .home-evidence-details{background:white;border:1px solid #cedbe7;border-radius:16px;padding:0 14px}
+.app-shell .home-evidence-details summary{min-height:54px;color:#425970;font-size:15px}
+.app-shell .senior-home-header{padding:18px 18px 0;background:#f4f7fb;border:0}
+.app-shell .senior-simple .senior-location{background:#fff;border:1.5px solid #c4d5e7;border-radius:20px;padding:16px;gap:12px;box-shadow:0 4px 12px #243b5306;text-align:left}
+.app-shell .senior-simple .senior-location strong{font-size:25px;letter-spacing:-.8px}
+.app-shell .senior-simple .senior-location small{font-size:16px;color:#52677d}
+.app-shell .senior-simple .senior-location-hint{font-size:16px;color:#174d91;line-height:1.5}
+.app-shell.senior-view .primary-navigation>div{grid-template-columns:repeat(3,minmax(0,1fr))}
+.app-shell.senior-view .primary-navigation button{min-height:84px;padding:8px}
+.app-shell.senior-view .primary-navigation button span{font-size:19px}
+.app-shell.senior-view .primary-navigation button svg{width:36px;height:36px}
+.app-shell .senior-home-content{padding:18px;gap:18px}
+.app-shell .senior-status{border:1.5px solid #c4d5e7;border-radius:22px;box-shadow:0 5px 14px #243b5306;padding:20px;gap:10px}
+.app-shell .senior-status .senior-eyebrow{font-size:17px}
+.app-shell .senior-status .senior-headline{font-size:32px;letter-spacing:-1px;line-height:1.35}
+.app-shell .senior-status .senior-action-line{font-size:24px;line-height:1.55;font-weight:800}
+.app-shell .senior-status .senior-stage{font-size:18px}
+.app-shell .senior-status .senior-caption{font-size:18px;line-height:1.65}
+.app-shell .senior-status.elevated{border-color:#d59c94;background:#fff4ef}
+.app-shell .senior-status.elevated .senior-headline{color:var(--brand-red)}
+.app-shell .senior-call-119{min-height:66px;background:#fff;border-color:#bc655d;border-radius:16px;color:var(--brand-red)}
+.app-shell.senior-view .senior-simple .senior-primary{background:white;color:var(--brand-green);border:2px solid var(--brand-green);border-radius:18px;min-height:72px;font-size:22px;gap:12px}
+.app-shell.senior-view .senior-simple .senior-primary svg:first-child{width:38px;height:38px}
+.app-shell .senior-speech-button,.app-shell .standard-speech .senior-speech-button{background:#fff!important;color:var(--brand-ink)!important;border:1.5px solid #91b7e7!important;border-radius:15px;min-height:60px;gap:12px}
+.app-shell .senior-speech-button[aria-pressed=true]{background:var(--brand-sky)!important}
+.app-shell .senior-footnote{color:#425970;font-size:17px;line-height:1.7;border-top:1px solid #cfdae5;padding-top:16px}
+.app-shell .senior-simple .area-map-heading{align-items:center}
+.app-shell .senior-simple .area-map-heading h2{font-size:20px}
+.app-shell .senior-simple .area-map-heading button{font-size:18px;min-height:56px}
+.location-introduction,.location-consent-dialog{border:1.5px solid #c2d4e8;border-radius:28px;box-shadow:0 24px 90px #17334d35;background:#fff!important}
+.location-introduction .introduction-symbol{width:80px;height:80px;border-radius:24px;background:var(--brand-sky);color:var(--brand-blue);display:grid;place-items:center}
+.location-introduction h2,.location-consent-dialog h2{color:var(--brand-ink);font-size:27px;line-height:1.4;font-weight:850;letter-spacing:-.7px}
+.location-introduction .introduction-primary,.location-consent-dialog .location-consent-allow{background:var(--brand-blue);border-color:var(--brand-blue);border-radius:15px;min-height:58px}
+.location-introduction .introduction-secondary{border-radius:15px;min-height:54px;background:white;color:#174d91;border:1.5px solid #a5c2e6}
+.location-introduction .introduction-later.introduction-gps{color:#b3261e;font-weight:700} /* 10-31 가족 이용자: 맨 아래 GPS 문구는 붉은색 */
+.app-shell .onboarding-page{background:var(--brand-sky);padding-top:56px}
+.app-shell .onboarding-slogan{color:#39536b;font-size:19px}
+.dashboard-v3 .desk-brand>span{background:#eaf3ff!important;border-radius:15px;width:52px;height:52px;color:var(--brand-blue)}
+.dashboard-v3 .desk-brand>strong{font-family:'Hancom MalangMalang','Malgun Gothic',sans-serif;font-size:28px;letter-spacing:-1px}
+.dashboard-v3 .desk-brand small{font-family:'Pretendard Variable','Pretendard','Malgun Gothic',sans-serif;letter-spacing:0;font-size:12px}
+.dashboard-v3 .desk-map-card,.dashboard-v3 .desk-review-order,.dashboard-v3 .desk-card{border-radius:20px}
+.dashboard-v3 .desk-heading h1{letter-spacing:-1px}
+.dashboard-v3 .desk-map{min-height:440px}
+.app-shell :is(button,a,input,select,summary):focus-visible,.dashboard-v3 :is(button,a,input,select,summary):focus-visible{outline:3px solid #1d6fd1;outline-offset:3px}
+@container(max-width:350px){.app-shell .citizen-brand-row{padding-inline:12px;gap:7px}.app-shell .citizen-brand-row button:first-child{font-size:25px}.app-shell .citizen-brand-row button:first-child svg{width:38px;height:38px}.app-shell .citizen-brand-row button[aria-pressed]{padding:5px 8px;font-size:13px}.app-shell .home-compact .home-content{padding:16px 12px}.app-shell .senior-home-content{padding:14px}.app-shell .senior-home-header{padding:14px 14px 0}.app-shell .senior-simple .senior-location{gap:7px;padding:12px}.app-shell .senior-simple .senior-location strong{font-size:23px}.app-shell .senior-location>svg:last-child{display:none}.app-shell .senior-status .senior-headline{font-size:28px}.app-shell .senior-status .senior-action-line{font-size:22px}}
+@media(prefers-reduced-motion:no-preference){.bigeuman-brand-mark{animation:bigeuman-greet .7s ease-out 1;transform-origin:50% 90%}@keyframes bigeuman-greet{0%,100%{transform:rotate(0)}35%{transform:rotate(-5deg)}70%{transform:rotate(3deg)}}}
+@media(prefers-reduced-motion:reduce){.bigeuman-brand-mark,.bigeuman-pictogram{animation:none!important;transition:none!important}}
+@container(max-width:350px){.app-shell:not(.senior-view) .primary-navigation button span{font-size:12px;white-space:nowrap}.app-shell:not(.senior-view) .area-map-heading{gap:8px;padding:10px}.app-shell:not(.senior-view) .area-map-heading h2{font-size:17px;gap:6px;white-space:nowrap}.app-shell:not(.senior-view) .area-map-heading h2 svg{width:24px;height:24px}.app-shell:not(.senior-view) .area-map-heading button{font-size:13px;padding:8px;white-space:nowrap}}

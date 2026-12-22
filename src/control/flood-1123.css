@@ -1,0 +1,12 @@
+/* 11-23 관제 지도 침수 예상 구역 겹치기 */
+.control-flood-overlay{display:block;pointer-events:none;image-rendering:pixelated;max-width:none}
+.control-flood-toggle{position:absolute;z-index:10;top:10px;left:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;max-width:calc(100% - 70px)}
+.map-panel .control-flood-toggle{left:auto;right:10px;justify-content:flex-end}
+.control-flood-toggle button{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:7px;border:1px solid #9bb8d3;background:#fff;color:#1e3a5f;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 1px 4px #112b3c30}
+.control-flood-toggle button[aria-pressed="true"]{background:#1d4ed8;border-color:#1d4ed8;color:#fff}
+.control-flood-legend{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:7px;background:#ffffffee;border:1px solid #c9d8e6;color:#1e3a5f;font-size:12px}
+.control-flood-legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-left:4px}
+.control-flood-legend i.d1{background:rgba(96,165,250,.55)}
+.control-flood-legend i.d3{background:rgba(37,99,235,.75)}
+.control-map-pin.in-flood-zone{border-color:#1d4ed8;box-shadow:0 0 0 3px #60a5fa88,0 2px 7px #112b3c40}
+.control-map-pin .flood-badge{display:block;margin-top:2px;font-size:11px;font-weight:700;color:#dbeafe}

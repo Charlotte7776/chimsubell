@@ -1,0 +1,80 @@
+/* Local administrator overview. Citizen layouts and risk policies are unchanged. */
+.dashboard-national .desk-sidebar{width:232px;padding-top:16px;display:flex}
+.dashboard-national .desk-body{margin-left:232px;transition:margin-left .18s ease}
+.dashboard-national[data-drawer=closed] .desk-body{margin-left:0}
+.dashboard-national .desk-drawer-toggle,.desk-drawer-close{display:flex;align-items:center;gap:8px;min-height:40px;border:1px solid #d4dfeb;border-radius:8px;background:#fff;color:#344f68;padding:7px 10px;font-size:12px;flex-shrink:0}
+.dashboard-national .desk-topbar{display:flex;gap:16px}.dashboard-national .desk-topbar-meta{margin-left:auto}
+.desk-drawer-close{margin-bottom:20px;width:100%}.desk-drawer-close svg:last-child{margin-left:auto}
+.dashboard-national .desk-brand{margin-bottom:28px}.desk-drawer-scrim{display:none}
+.desk-back-national{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;margin-bottom:12px;color:#33566f;border:1px solid #c6d6e3;border-radius:8px;background:#fff;font-weight:700}
+.desk-preview-notice{background:#edf3f7;border:1px solid #dae4ec;color:#4a6277;border-radius:9px;margin-bottom:16px;font-size:12px}
+.desk-preview-notice summary{display:flex;align-items:center;gap:7px;padding:9px 13px;cursor:pointer;list-style:none}
+.desk-preview-notice summary:after{content:'상세 +';margin-left:auto;white-space:nowrap}.desk-preview-notice[open] summary:after{content:'접기 −'}
+.desk-preview-notice p{padding:0 14px 12px;margin:0;max-width:1100px}
+.national-status-line{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 17px;font-size:12px;color:#60758a}
+.national-status-line>span{display:flex;align-items:center;gap:6px;font-weight:750;color:#344c65}.national-status-line i{width:7px;height:7px;background:#8496a7;border-radius:50%}.national-status-line i.demo{background:#bd711c}.national-status-line p{margin:0}.national-status-line>strong{margin-left:auto;color:#344c65;font-weight:650}
+.national-layout{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:22px;align-items:start}
+.national-map-card{min-width:0;overflow:hidden}.national-card-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 23px}
+.national-kicker{display:block;font-size:10px;letter-spacing:.14em;color:#8192a4;font-weight:750;margin-bottom:3px}
+.national-card-heading h2,.national-priority h2{margin:0;font-size:23px;line-height:1.4;color:#1d3650}.national-card-heading h2 small{font-size:15px;font-weight:500;color:#687e91;margin-left:8px}
+.national-card-heading .secondary-button{display:flex;align-items:center;gap:6px;font-size:12px;min-height:36px;padding:5px 10px}
+.national-map-hint{font-size:12px;color:#627c91;background:#f3f6fa;padding:6px 11px;border-radius:20px}
+.national-map-wrap{height:560px;position:relative;background:#eaf2f7;border-block:1px solid #e1e8f0}
+.national-map-canvas{width:100%;height:100%}.national-map-state{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:#edf3f7;color:#526e82;text-align:center;padding:30px;font-size:14px}.national-map-state p{margin:0}.national-map-state button{padding:7px 14px;border:1px solid #b7cbd9;border-radius:6px;background:white}
+.national-map-caption{position:absolute;z-index:8;bottom:27px;left:16px;max-width:calc(100% - 32px);background:#ffffffec;border:1px solid #d3dee8;border-radius:7px;padding:8px 12px;font-size:12px;font-weight:700;color:#465f75;pointer-events:none;box-shadow:0 2px 8px #23384c12}.national-map-caption small{display:block;font-size:10px;font-weight:400;color:#657c8e}
+.national-province-pin{min-width:44px;min-height:32px;padding:3px 9px;border:1px solid #9eafbc;border-radius:7px;background:#fff;color:#405a6d;font-size:13px;font-weight:750;box-shadow:0 2px 5px #172d3a1a;white-space:nowrap}
+.national-province-pin:hover,.national-province-pin[aria-pressed=true]{border-color:#196353;color:#135a4a;background:#ebf5ef}.national-province-pin.has-rain{color:#9d243b;border-color:#cc8290;background:#fff0f1}
+.national-rain-pin{display:flex;align-items:center;justify-content:center;min-height:36px;padding:6px 11px;border:2px solid #fff;border-radius:9px;background:#ad2841;color:white;font-size:13px;font-weight:750;white-space:nowrap;box-shadow:0 2px 8px #60182f50}
+.national-provinces{display:flex;flex-wrap:wrap;gap:6px;padding:15px 20px 10px}
+.national-provinces button{padding:5px 10px;min-height:34px;border:1px solid #dee5eb;background:#fff;border-radius:6px;color:#546b80;font-size:12px;font-weight:650}
+.national-provinces button[aria-pressed=true]{background:#203e58;color:#fff;border-color:#203e58}
+.national-legend{display:flex;flex-wrap:wrap;gap:8px 16px;padding:4px 20px 16px;font-size:11px;color:#647b8e}.national-legend>span{display:flex;align-items:center;gap:5px}.national-legend i{width:8px;height:8px;background:#a9b7c3;border-radius:50%}.national-legend i.red{background:#ad2841}.national-legend small{font-size:10px}
+.national-priority>header{display:flex;justify-content:space-between;gap:8px;margin:5px 0 17px}.national-priority header>svg{color:#9d3849;margin-top:22px}.national-priority h2{font-size:21px}.national-priority h2 b{font-size:15px;padding:3px 8px;background:#f1dfe3;border-radius:7px;color:#98283f;margin-left:3px}.national-priority header p{font-size:12px;color:#718294;margin:6px 0 0}
+.national-risk-list{display:grid;gap:12px}.national-risk-card{display:grid;gap:16px;text-align:left;background:#492432;border:1px solid #643043;border-radius:15px;color:#fff;padding:21px;width:100%;box-shadow:0 4px 12px #421d2c10;transition:transform .15s,box-shadow .15s}
+.national-risk-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px #421d2c25}.national-risk-top{display:flex;justify-content:space-between;font-size:12px;color:#e8d5db}.national-risk-top small{font-size:10px;border:1px solid #ae7c5d;color:#f8cd92;border-radius:4px;padding:1px 5px}
+.national-risk-card>strong{font-size:27px;line-height:1.3}.national-risk-card em{font-style:normal;color:#ffb6ac;display:inline-block}.national-risk-reading{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#e4ccd5;align-items:center}.national-risk-reading>span:first-child{display:flex;align-items:center;gap:5px}.national-risk-reading b{color:#fff;font-size:24px}.national-risk-reading>span:last-child b{font-size:18px}.national-risk-action{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid #ffffff22;font-size:13px;font-weight:650}
+.national-coverage{background:#eef2f7;border:1px solid #dce4ed;border-radius:12px;padding:15px 17px;margin-top:16px;font-size:12px;color:#60778b}.national-coverage strong{display:flex;gap:6px;align-items:center;color:#3f5a70}.national-coverage p{margin:7px 0 0;line-height:1.7}
+.national-empty{display:flex;flex-direction:column;align-items:center;gap:13px;background:white;border:1px dashed #bacbd8;border-radius:13px;padding:35px 22px;text-align:center;color:#72899b}.national-empty strong{color:#415d74;font-size:15px}.national-empty p{font-size:12px;margin:0}
+.national-query{display:grid;gap:8px;margin-top:16px;padding:16px;border:1px solid #dce4ed;background:#fff;border-radius:12px}.national-query label{font-weight:650;font-size:13px;color:#36536b}.national-query select{width:100%;min-height:40px;border:1px solid #ccd9e4;border-radius:6px;padding:6px 10px;background:#fff}.national-query button{display:flex;justify-content:center;align-items:center;gap:8px;min-height:40px;font-size:12px}.national-query small{color:#6a8193;font-size:11px}
+/* The original 330px evidence column had 90px minimum bars and no-wrap cells. */
+.dashboard-national .desk-why-table{table-layout:fixed;width:100%}
+.dashboard-national .desk-why-table th,.dashboard-national .desk-why-table td{padding:8px 8px;white-space:normal;overflow:visible;text-overflow:clip;word-break:keep-all;overflow-wrap:break-word}
+.dashboard-national .desk-why-table thead th:nth-child(1){width:25%}.dashboard-national .desk-why-table thead th:nth-child(2){width:28%}.dashboard-national .desk-why-table thead th:nth-child(3){width:29%}.dashboard-national .desk-why-table thead th:nth-child(4){width:18%;text-align:right}
+.dashboard-national .desk-why-table .desk-why-bar{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:4px}.dashboard-national .desk-why-bar i{max-width:100%;min-width:0}.dashboard-national .desk-why-bar b{text-align:right}
+.dashboard-national .desk-why-table tfoot td{font-size:10px}.dashboard-national .desk-why-table tfoot td:last-child{font-size:13px}.dashboard-national .desk-why-scale{padding:10px 14px 14px;gap:6px}
+.dashboard-national .desk-map-filters button:first-child[aria-pressed=true]{background:#fff0f1;border-color:#dc8c98;color:#a9263e}.dashboard-national .desk-map-filters button:last-child[aria-pressed=true]{background:#e9f5ee;border-color:#88b9a1;color:#1b6a47}
+@media(min-width:1051px){.national-map-wrap{height:680px}.dashboard-national[data-national=true] .desk-eyebrow{display:none}.dashboard-national[data-national=true] .desk-heading{margin-bottom:16px}.dashboard-national[data-national=true] .desk-heading h1{font-size:28px}.dashboard-national[data-national=true] .desk-main{padding-top:20px}}
+@media(min-width:1600px){.national-layout{grid-template-columns:minmax(0,1fr) 380px}}
+@media(max-width:1200px){.national-layout{grid-template-columns:minmax(0,1fr) 300px;gap:15px}.national-map-hint{display:none}.national-map-wrap{height:500px}.national-risk-card{padding:16px}.national-risk-card>strong{font-size:24px}}
+@media(max-width:1050px){.national-layout{grid-template-columns:minmax(0,1fr)}.national-priority{display:grid;grid-template-columns:1fr 1fr;gap:15px}.national-priority>header{grid-column:1/-1;margin-bottom:0}.national-coverage{margin-top:0}.national-priority .national-query{margin-top:0}.national-map-wrap{height:490px}}
+@media(max-width:900px){.dashboard-national .desk-body{margin-left:0}.dashboard-national .desk-sidebar{position:fixed;inset:0 auto 0 0;width:260px;z-index:120;height:100dvh;display:flex;background:#fff}.dashboard-national .desk-drawer-scrim{display:block;position:fixed;inset:0;background:#172d4c66;z-index:119;border:0}.dashboard-national .desk-topbar{display:flex;padding:10px 16px;height:auto}.dashboard-national .desk-breadcrumb{display:none}.dashboard-national .desk-nav-caption,.dashboard-national .desk-tools,.dashboard-national .desk-sidebar-bottom{display:block}.dashboard-national .desk-sidebar nav{display:grid}.dashboard-national .desk-sidebar nav button{display:flex;min-height:48px}.dashboard-national .desk-brand{display:flex;padding:0 9px}.dashboard-national .desk-main{padding:20px}}
+@media(max-width:600px){.national-priority{display:block}.national-priority>header{margin:12px 0}.national-coverage{margin-top:16px}.national-card-heading{padding:15px}.national-card-heading h2{font-size:20px}.national-map-wrap{height:460px}.national-provinces{padding:12px;gap:5px}.national-status-line>strong{margin-left:0}.dashboard-national .desk-topbar .desk-pilot,.dashboard-national .desk-topbar .desk-mode{display:none}.dashboard-national .desk-heading h1{font-size:25px}.dashboard-national .desk-main{padding:16px}.dashboard-national .desk-synthetic-strip{padding:8px 14px}.dashboard-national .desk-heading .desk-app-link{display:none}}
+@media(min-width:601px){.dashboard-national .national-map-wrap{height:680px}}
+@media(prefers-reduced-motion:reduce){.dashboard-national .desk-body,.national-risk-card{transition:none}}
+
+/* 11-01 관제 P1: 전국 상시 수집 패널 */
+.national-status-line i.live{background:#1f7a52}.national-status-line i.warn{background:#c2651d}
+.national-legend i.amber{background:#d88a1c}
+.national-rain-pin.moderate{background:#d88a1c;box-shadow:0 2px 8px #7a4a0a50}
+.national-live-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.national-live-card{padding:18px 20px;min-width:0}.national-live-card header{margin-bottom:12px}
+.national-live-card h3{display:flex;align-items:center;gap:8px;margin:2px 0 6px;font-size:17px;color:#1d3650;word-break:keep-all}
+/* 11-27 관제 공통 머리(.desk-card>header 가로 배치)가 제목을 "60분 강수 상/위 지역"처럼 끊었다 → 제목 줄, 설명 줄로 쌓는다. */
+.control-main .desk-card.national-live-card>header,.desk-card.national-live-card>header{display:block}.national-live-card h3 svg{color:#3c5a73}
+.national-live-card header p{margin:0;font-size:12px;color:#60758a;line-height:1.6}
+.national-live-state{margin-left:auto;font-size:11px;font-weight:750;padding:2px 8px;border-radius:12px;border:1px solid #cdd8e2;color:#52697d;background:#f3f6fa}
+.national-live-state.received{color:#146a44;border-color:#9fd1b7;background:#e8f6ee}.national-live-state.stale{color:#9a5a12;border-color:#e3b985;background:#fcf1e2}.national-live-state.error{color:#9d243b;border-color:#dba3ad;background:#fbeef0}
+.national-top-rain{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.national-top-rain button{display:flex;justify-content:space-between;align-items:center;width:100%;gap:10px;padding:9px 12px;border:1px solid #dde5ec;border-radius:9px;background:#fff;text-align:left;font-size:13px;color:#2b445a}
+.national-top-rain button:hover{border-color:#9fb4c6;background:#f6f9fc}
+.national-top-rain li[data-severity=severe] button{border-color:#d58a99;background:#fff1f3}.national-top-rain li[data-severity=moderate] button{border-color:#e6c08a;background:#fff8ec}
+.national-top-rain span{display:flex;align-items:baseline;gap:6px;min-width:0}.national-top-rain span small{color:#7f93a5;font-size:11px}.national-top-rain b{font-size:19px;white-space:nowrap}.national-top-rain b em{font-style:normal;font-size:12px;color:#6b8093}
+.national-warning-list,.national-alert-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.national-warning-list li{display:grid;gap:2px;padding:9px 12px;border-left:4px solid #c2651d;background:#fff8ef;border-radius:0 9px 9px 0;font-size:12px;color:#4a5f72}
+.national-warning-list li[data-kind=rain]{border-left-color:#ad2841;background:#fff1f3}
+.national-warning-list strong{font-size:14px;color:#1d3650}.national-warning-list small{color:#7f93a5;font-size:11px}
+.national-alert-list li{display:grid;gap:3px;padding:9px 12px;border:1px solid #e3e9ef;border-radius:9px;font-size:12px;color:#3f5669;line-height:1.55}
+.national-alert-list small{color:#7f93a5;font-size:11px}
+.national-live-empty,.national-live-note{margin:0;font-size:12px;color:#6a8193;line-height:1.6;padding:10px 12px;background:#f3f6fa;border-radius:9px}
+.national-live-note{margin-top:10px;background:#fcf1e2;color:#8a5212}
+@media(max-width:1200px){.national-live-grid{grid-template-columns:1fr}}

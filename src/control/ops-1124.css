@@ -1,0 +1,241 @@
+/* 11-24 관제 웹 개선안 6~11 (관제웹_개선안_20261124.md) */
+
+/* ── 6. 카드 강약: 빈 카드는 한 줄로, 흐린 회색 글씨는 진하게 ── */
+.dashboard-v3 .region-detail-row[data-zones-empty]{grid-template-columns:1fr!important;display:grid;gap:12px}
+.dashboard-v3 .region-detail-zero{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0;padding:12px 18px!important;font-size:14px;color:#3d5466}
+.dashboard-v3 .region-detail-zero svg{color:#8a6d1f;flex:none}
+.dashboard-v3 .region-detail-zero b{color:#1f3a4d}
+.dashboard-v3 .region-detail-zero small{margin-left:auto;color:#5a6f80;font-size:12px}
+.dashboard-v3 .cluster-panel[data-empty]{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 18px!important}
+.dashboard-v3 .cluster-panel[data-empty]>header{display:flex;align-items:center;gap:12px;padding:0!important;border:0!important;margin:0;flex-wrap:wrap}
+.dashboard-v3 .cluster-panel[data-empty]>header h2{font-size:15px}
+.dashboard-v3 .cluster-panel[data-empty]>header small{display:none}
+.dashboard-v3 .cluster-panel[data-empty] .cluster-empty{margin:0;padding:0;color:#3d5466;font-size:14px;background:none}
+.dashboard-v3 .cluster-panel[data-empty] ol:empty{display:none}
+.dashboard-v3 .cluster-panel[data-empty] .cluster-note{margin:0 0 0 auto;color:#5a6f80;font-size:12px}
+/* 지도 위 자료 안내: 한 줄 + 펼침 */
+.map-data-notice-fold{padding:8px 12px!important;max-width:min(520px,calc(100% - 24px))}
+.map-data-notice-fold details>summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;cursor:pointer;list-style:none}
+.map-data-notice-fold details>summary::-webkit-details-marker{display:none}
+.map-data-notice-fold details>summary::after{content:'자세히 ▾';margin-left:auto;font-size:12px;font-weight:700;color:#7a5a00}
+.map-data-notice-fold details[open]>summary::after{content:'접기 ▴'}
+.map-data-notice-fold summary span{font-size:13px;color:#5b4300;font-weight:600}
+.map-data-notice-fold details>p{margin:6px 0 0}
+/* 흐린 보조 글씨(#8a9aa8류) 대비 올리기 */
+.dashboard-v3 .control-main small,.dashboard-v3 .control-main .desk-card header small,.dashboard-v3 .control-footer small,.dashboard-v3 .control-map-legend{color:#4f6475}
+.dashboard-v3 .situation-brief>small,.dashboard-v3 .control-footnote{color:#4f6475}
+
+/* ── 7. 사건·제보 처리 흐름 ── */
+.ops-flow{background:#fff;border:1px solid #d9e3ec;border-radius:16px;padding:18px 20px;margin:0 0 14px}
+.ops-flow>header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.ops-flow h3{margin:0;font-size:17px;color:#16324a}
+.ops-flow-demo{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:10px;background:#16324a;color:#fff!important;font-weight:800;font-size:14px;text-decoration:none}
+.ops-flow-demo:hover{background:#0f2537}
+.ops-flow ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;list-style:none;margin:0;padding:0}
+.ops-flow li{position:relative;background:#f4f8fb;border:1px solid #dde7ef;border-radius:12px;padding:12px 14px}
+.ops-flow li b{display:flex;align-items:center;gap:8px;font-size:16px;color:#16324a}
+.ops-flow li b span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1d6fd1;color:#fff;font-size:13px}
+.ops-flow li p{margin:6px 0 0;font-size:13px;line-height:1.45;color:#3d5466}
+.ops-flow-arrow{position:absolute;right:-21px;top:50%;transform:translateY(-50%);color:#7d97ab}
+.ops-flow>small{display:block;margin-top:10px;color:#4f6475;font-size:12px}
+.incident-auth-more{grid-column:1/-1}
+.incident-auth-more summary,.ops-auth-more summary{cursor:pointer;font-size:12px;color:#4f6475;font-weight:700}
+.ops-auth-more p{font-size:13px;color:#3d5466}
+@media(max-width:760px){.ops-flow ol{grid-template-columns:1fr;gap:14px}.ops-flow-arrow{right:auto;left:50%;top:auto;bottom:-16px;transform:translateX(-50%) rotate(90deg)}}
+/* 시민 제보 화면 공통 머리줄(관제 웹과 같은 네이비) */
+.ops-topbar{display:flex;align-items:center;gap:18px;min-height:60px;padding:0 24px;background:#13233a;color:#fff;flex-wrap:wrap}
+.ops-brand{display:flex;align-items:center;gap:9px;color:#fff!important;text-decoration:none}
+.ops-brand strong{font-size:20px}
+.ops-brand span{font-size:12px;color:#b8c7d6}
+.ops-topbar nav{display:flex;gap:4px;flex-wrap:wrap;flex:1}
+.ops-topbar nav a{padding:8px 10px;border-radius:8px;color:#dbe6f0!important;text-decoration:none;font-size:14px;font-weight:700}
+.ops-topbar nav a:hover{background:#ffffff14}
+.ops-topbar nav a[aria-current=page]{color:#fff!important;box-shadow:inset 0 -3px 0 #7fb2ff}
+.ops-app-link{padding:8px 12px;border:1px solid #ffffff55;border-radius:8px;color:#fff!important;text-decoration:none;font-weight:800;font-size:14px}
+.operations-workspace>header .eyebrow{letter-spacing:.08em}
+
+/* ── 8. 대피시설 범위 전환 ── */
+.control-archive-head-side{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.control-archive-scope{display:inline-flex;border:1px solid #c9d6e2;border-radius:10px;overflow:hidden}
+.control-archive-scope button{min-height:40px;padding:8px 14px;border:0;background:#fff;color:#2c4a60;font-weight:800;font-size:14px;cursor:pointer}
+.control-archive-scope button[aria-pressed=true]{background:#16324a;color:#fff}
+.control-archive-dist{display:inline-block;margin-right:8px;padding:2px 7px;border-radius:6px;background:#e8f4ee;color:#1d6b46;font-size:12px}
+.control-archive-open{color:#8a5a00;font-weight:700}
+
+/* 가상 상황 화면 통일: 시연 지도도 실데이터 지도 칸을 꽉 채운다(아래 빈칸 없애기) */
+.control-demo .control-live-map>.control-map{height:100%!important;min-height:100%!important}
+
+/* 전국 화면 '지역 바로 보기'(시·도 → 시·군·구) */
+.national-quick-pick{display:grid;grid-template-columns:auto minmax(150px,220px) minmax(150px,240px) 1fr;align-items:center;gap:10px;margin:0;padding:12px 16px 16px;border-top:1px solid #e3eaf0}
+.national-quick-title{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:#16324a;white-space:nowrap}
+.national-quick-pick select{width:100%;min-height:42px;padding:6px 10px;border:1.5px solid #b9cfe2;border-radius:8px;background:#fff;font-size:14px;color:#16324a}
+.national-quick-pick select:disabled{background:#eef2f6;color:#6a7f90}
+.national-quick-pick small{color:#4f6475;font-size:12px}
+@media(max-width:760px){.national-quick-pick{grid-template-columns:1fr}}
+/* 11-30 Codex UI 상의: 조회 줄을 지도 위로, 미수신일 때 우선 확인 지역 숫자 대신 회색 '확인 중·미확인', 제목 줄 '거제 침수 사례 보기' 버튼, 숫자 옆 계산 설명 */
+.national-quick-pick.national-quick-pick-top{border-top:0;border-bottom:1px solid #e3eaf0;padding:10px 16px}
+.national-priority h2 b[data-unknown]{background:#eef2f6;color:#4f6475}
+.control-case-link{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #c9531f;background:#fff4ec;color:#9a3a10;font-weight:800;font-size:15px;text-decoration:none;cursor:pointer}
+.control-case-link:hover{background:#ffe6d5}
+.control-case-link small{font-weight:600;font-size:12px;color:#a6582c}
+.control-calc-note{margin:0;padding:10px 24px 0;color:#4f6475;font-size:13px;line-height:1.5}
+.control-calc-note b{color:#16324a}
+.cctv-patrol .patrol-case-tag{font-size:12px;font-weight:700;color:#7a4b00;background:#fff3d6;border:1px solid #f0d08a;border-radius:999px;padding:2px 9px}
+/* 우선 확인 지역 칸을 넓게(사용자 요청) */
+@media(min-width:1051px){.dashboard-v3 .national-layout{grid-template-columns:minmax(0,1fr) 440px!important}}
+@media(min-width:1500px){.dashboard-v3 .national-layout{grid-template-columns:minmax(0,1fr) 500px!important}}
+.dashboard-v3 .national-priority .national-empty{min-height:220px;display:grid;place-content:center;gap:8px}
+.dashboard-v3 .national-priority h2{font-size:24px}
+
+/* 공사·행사 통제(침수 아님): 회색 핀·카드(웹·앱 공통) */
+.map-pin.hazard-pin.works-pin,.app-shell .map-pin.hazard-pin.works-pin{color:#3d4b57!important;border-color:#7b8794!important;background:#eef1f4!important}
+.glance-hazard-info.works-hazard{background:#f3f5f7!important;border-color:#c5ced6!important}
+.glance-hazard-info.works-hazard strong,.glance-hazard-info.works-hazard p{color:#3d4b57!important}
+.region-detail-tag.works{background:#e2e8ee!important;color:#3d4b57!important}
+.region-detail-works{margin-left:8px;font-size:12px;font-weight:700;color:#4f6475}
+.works-badge{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:6px;background:#e2e8ee;color:#3d4b57;font-size:12px;font-weight:800;vertical-align:1px}
+
+/* 재난문자 침수 관련/무관 표시(웹·앱 공통) */
+.official-alert-flood{display:inline-block;padding:1px 7px;border-radius:6px;font-size:12px;font-weight:800;white-space:nowrap}
+.official-alert-flood.flood{background:#dbeafe;color:#1e40af}
+.official-alert-flood.release{background:#e3f3ea;color:#17643f}
+.official-alert-flood.other{background:#f1f5f9;color:#475569}
+
+/* ── 9. 데이터 현황 표 · 더보기 묶음 ── */
+.desk-source-table-wrap{overflow-x:auto;margin-top:12px}
+.desk-source-table{width:100%;border-collapse:collapse;font-size:14px}
+.desk-source-table th,.desk-source-table td{padding:12px 10px;border-bottom:1px solid #e3eaf0;text-align:left;vertical-align:top;color:#2c4356}
+.desk-source-table thead th{background:#f1f5f9;color:#3d5466;font-size:13px;font-weight:800;white-space:nowrap}
+.desk-source-table tbody th{white-space:nowrap;font-weight:800;color:#16324a}
+.desk-source-table tbody th svg{display:inline-block!important;vertical-align:-2px;margin-right:6px;color:#4f7590}
+.desk-source-detail .desk-source-note{padding:0 22px 6px}
+.ops-flow h3,.control-more-group{font-weight:800}
+.desk-source-table td:nth-child(3){white-space:nowrap}
+.desk-source-table td:last-child{font-size:13px;color:#3d5466;min-width:240px}
+.desk-source-use{display:inline-block;padding:3px 8px;border-radius:7px;font-size:12px;font-weight:800;white-space:nowrap}
+.desk-source-use[data-use=on]{background:#e3f3ea;color:#17643f}
+.desk-source-use[data-use=off]{background:#fdf0e1;color:#8a4b00}
+.desk-source-use[data-use=ref]{background:#eef2f6;color:#46596a}
+.desk-source-note{margin:10px 0 0;font-size:12px;color:#4f6475}
+.control-more-group{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px;font-size:17px;color:#16324a}
+.control-more-group small{font-size:12px;font-weight:600;color:#4f6475}
+
+/* 11-24 위험지도 카드 간략화: 그림 기호 + 한 줄 + 방향, 원문은 접기 */
+.hazard-brief{display:flex;align-items:flex-start;gap:10px;min-width:0;flex:1}
+.hazard-brief-icon{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fde3df;color:#b4231b}
+.hazard-brief[data-flood="false"] .hazard-brief-icon{background:#e2e8ee;color:#4a5866}
+.hazard-brief[data-cause="침수"] .hazard-brief-icon{background:#dbeafe;color:#1d4ed8}
+.hazard-brief-text{min-width:0;display:flex;flex-direction:column;gap:2px}
+.hazard-brief-chip{align-self:flex-start;padding:1px 8px;border-radius:999px;background:#fbd5cf;color:#8e1d16;font-size:12.5px;font-weight:800}
+.hazard-brief-chip.works{background:#e2e8ee;color:#3d4b57}
+.hazard-brief-text strong{font-size:18px;line-height:1.3;color:inherit;word-break:keep-all}
+.hazard-brief-text>p{margin:0!important;font-size:14.5px!important;font-weight:650;opacity:.85}
+.hazard-brief-raw{margin-top:2px}
+.hazard-brief-raw summary{cursor:pointer;font-size:13px;font-weight:700;color:#5b6b79;list-style:none}
+.hazard-brief-raw summary::-webkit-details-marker{display:none}
+.hazard-brief-raw summary::before{content:'▸ '}
+.hazard-brief-raw[open] summary::before{content:'▾ '}
+.hazard-brief-raw p{margin:4px 0 0!important;font-size:13px!important;font-weight:500!important;color:#4a5866!important;line-height:1.4}
+.senior-simple .hazard-brief-text strong{font-size:21px}
+.hazard-brief-effect b{font-weight:850}
+.glance-hazard-info.has-hazard:not(.works-hazard) .hazard-brief-effect{color:#a2231e}
+
+/* 11-24 카드 다양화: 심각도(배경·테두리·띠) + 출처(머리표) + 시간 */
+.glance-hazard-info[data-severity="block"]{background:#fff0ee!important;border:2px solid #c0291f!important;color:#8f1a13}
+.glance-hazard-info[data-severity="partial"]{background:#fff4e8!important;border:2px solid #e07a1f!important;color:#8a3d06}
+.glance-hazard-info[data-severity="caution"]{background:#fffbe6!important;border:2px solid #d9a400!important;color:#6b4e00}
+.glance-hazard-info[data-severity="info"]{background:#f3f5f7!important;border:1px solid #c5ced6!important;color:#3d4b57}
+.glance-hazard-info[data-source="citizen"]{border-style:dashed!important}
+.glance-hazard-info[data-source="operator"]{box-shadow:0 0 0 3px #c7d7fe}
+.hazard-brief-tags{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.hazard-sev{padding:2px 9px;border-radius:999px;font-size:12.5px;font-weight:900;color:#fff;background:#6b7785}
+.hazard-brief[data-severity="block"] .hazard-sev{background:#c0291f}
+.hazard-brief[data-severity="partial"] .hazard-sev{background:#d9690f}
+.hazard-brief[data-severity="caution"] .hazard-sev{background:#b88a00}
+.hazard-src{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:999px;font-size:12px;font-weight:750;background:rgba(255,255,255,.75);color:#33414d;border:1px solid rgba(0,0,0,.12)}
+.hazard-brief[data-source="operator"] .hazard-src{background:#e0e9ff;color:#1e3a8a;border-color:#a9c0fb}
+.hazard-brief[data-source="alert"] .hazard-src{background:#ffe4e6;color:#9f1239;border-color:#fda4af}
+.hazard-brief[data-source="citizen"] .hazard-src{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+.hazard-brief[data-severity="block"] .hazard-brief-icon{background:#fde3df;color:#b4231b}
+.hazard-brief[data-severity="partial"] .hazard-brief-icon{background:#ffe7cf;color:#b45309}
+.hazard-brief[data-severity="caution"] .hazard-brief-icon{background:#fef3c7;color:#92400e}
+.hazard-brief[data-severity="info"] .hazard-brief-icon{background:#e2e8ee;color:#4a5866}
+.hazard-brief[data-cause="침수"]:not([data-severity="info"]) .hazard-brief-icon{background:#dbeafe;color:#1d4ed8}
+.hazard-brief-time{display:flex;align-items:center;gap:4px;margin:0!important;font-size:13px!important;font-weight:650!important;opacity:.8}
+
+/* 11-24 ① 60분 강수 상위: 강수 띠 색(지도 범례와 같은 색)으로 강조 */
+.national-top-rain li button{border-left:6px solid #c9d6e2!important}
+.national-top-rain li[data-band=light] button{border-left-color:#8ec5f2!important}
+.national-top-rain li[data-band=moderate] button{border-left-color:#2f7fd1!important;background:#eef5fd!important}
+.national-top-rain li[data-band=moderate] b{color:#1f5fa8}
+.national-top-rain li[data-band=strong] button{border-left-color:#e09a1a!important;background:#fff4e2!important;border-color:#f0c77a!important}
+.national-top-rain li[data-band=strong] b{color:#a85d00}
+.national-top-rain li[data-band=severe] button{border-left-color:#c62828!important;background:#fdecec!important;border-color:#e7a1a1!important}
+.national-top-rain li[data-band=severe] b{color:#b11d1d}
+.national-top-rain li[data-band=light] b{color:#2b6a9e}
+/* ② 발효 중 특보 시·도별 */
+.national-warning-tabs{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+.national-warning-tabs button{border:1px solid #cfdbe6;background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;color:#35506a;cursor:pointer}
+.national-warning-tabs button[aria-pressed=true]{background:#14263D;color:#fff;border-color:#14263D}
+.national-warning-tabs button[data-rain]{border-color:#2f7fd1;color:#1f5fa8}
+.national-warning-scroll{max-height:520px;overflow:auto;padding-right:4px}
+.national-warning-scroll section+section{margin-top:10px}
+.national-warning-scroll h4{margin:0 0 6px;font-size:13.5px;font-weight:800;color:#1d3650;position:sticky;top:0;background:#fff;padding:4px 0;z-index:1}
+.national-warning-scroll h4 small{color:#7f93a5;font-weight:650;margin-left:4px}
+
+/* 11-24 ⑤ 지역 상황판 오른쪽 '공식 재난문자' 카드: 문자 머리줄(시각·단계·침수 표시·지역)이 한 줄로 고정돼 오른쪽이 잘렸다 → 줄바꿈 */
+.desk-alerts,.desk-alerts *{min-width:0;box-sizing:border-box}
+.desk-alerts{overflow:hidden}
+.desk-alerts .official-alert-meta{display:flex!important;flex-wrap:wrap!important;gap:4px 6px!important;white-space:normal!important}
+.desk-alerts .official-alert-meta>*{white-space:normal!important}
+.desk-alerts .official-alert-regions{flex-basis:100%;color:#5b6b79;font-size:12px}
+.desk-alerts p,.desk-alerts li,.desk-alerts .alert-easy-line,.desk-alerts small{overflow-wrap:anywhere;word-break:keep-all;white-space:normal!important}
+.desk-alerts .alert-places{display:flex;flex-wrap:wrap;gap:4px}
+.desk-alerts .alert-place-chip{white-space:normal!important;max-width:100%}
+
+/* 11-24 ⑥ 제목 줄 '전국 상황'을 더 눈에 띄게(남색 채움), '지역 바꾸기'·'새로고침'과 높이·세로 위치를 맞춘다 */
+.workspace.control-demo .control-heading .control-region-bar{align-items:center!important}
+.workspace.control-demo .control-heading .control-region-bar>*{margin-top:0!important;margin-bottom:0!important;align-self:center!important}
+.workspace.control-demo .control-region-change{display:inline-flex!important;align-items:center;margin:0!important;padding:0!important;border:0!important;background:none!important;vertical-align:middle}
+.workspace.control-demo .control-heading .control-back-national,.workspace.control-demo .control-heading .desk-refresh,.workspace.control-demo .control-region-change>summary{height:42px!important;min-height:42px!important;box-sizing:border-box!important;line-height:1!important}
+.workspace.control-demo .control-heading .control-back-national{background:#14263D!important;color:#fff!important;border-color:#14263D!important;font-weight:800!important;box-shadow:0 2px 6px #14263d33!important}
+.workspace.control-demo .control-heading .control-back-national svg{color:#A6C8FF!important}
+.workspace.control-demo .control-heading .control-back-national:hover{background:#223C58!important}
+
+/* 11-24 ⑦⑨ 대피시설 표: 시·군·구 머리줄 + 시설 종류 그림 */
+.control-archive tr.archive-group th{background:#eef4fa!important;color:#14263D;font-size:13.5px;font-weight:800;text-align:left;padding:8px 12px!important;border-top:2px solid #c9d8e6}
+.control-archive tr.archive-group th small{margin-left:8px;color:#5b6b79;font-weight:650;font-size:12px;display:inline}
+.archive-name{display:flex;align-items:center;gap:10px}
+.archive-name>span:last-child{display:flex;flex-direction:column;min-width:0}
+.control-archive .facility-pictogram{flex:none;display:grid;place-items:center;border-radius:9px;background:#eaf2fb;color:#1f5fa8}
+.facility-pictogram.kind-school,.facility-pictogram.kind-university,.facility-pictogram.kind-kids{background:#e8f5ec!important;color:#1f7a3f!important}
+.facility-pictogram.kind-elderly,.facility-pictogram.kind-welfare{background:#fdf0e3!important;color:#a8560f!important}
+.facility-pictogram.kind-community{background:#f3ecfb!important;color:#6b3fa0!important}
+.facility-pictogram.kind-civic{background:#e7eef8!important;color:#1d4f91!important}
+.facility-pictogram.kind-gym{background:#e6f6f6!important;color:#0f766e!important}
+.facility-pictogram.kind-religious,.facility-pictogram.kind-lodging,.facility-pictogram.kind-library,.facility-pictogram.kind-training,.facility-pictogram.kind-apartment{background:#f1f3f5!important;color:#475569!important}
+
+/* 11-24 외부 내비 연결 그림(자동차·지도 + 바깥으로 나가는 화살표) */
+.handoff-icon{position:relative;display:inline-grid;place-items:center;flex:none;border-radius:10px;background:rgba(255,255,255,.18)}
+.secondary-button .handoff-icon,.kakao-map-launch .handoff-icon{background:#eaf2fb;color:#1f5fa8}
+.handoff-icon em{position:absolute;right:-5px;top:-5px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#FEE500;color:#191919;font-style:normal;box-shadow:0 1px 3px #0003}
+.handoff-icon-map em{background:#2f7fd1;color:#fff}
+.external-navigation>.primary-button,.kakao-navi-launch,.kakao-map-launch{display:flex;align-items:center;justify-content:center;gap:10px}
+/* 11-24 앱 더보기: 과거 사건 시연 */
+.past-event-body{display:grid;gap:8px}
+.past-event-option{display:grid;gap:2px;text-align:left;padding:12px 14px;border:1px solid #c9d8e6;border-radius:12px;background:#fff;cursor:pointer}
+.past-event-option strong{font-size:16px;color:#14263D}
+.past-event-option span{font-size:13px;font-weight:700;color:#1f5fa8}
+.past-event-option small{font-size:13px;color:#4a5866;line-height:1.4;word-break:keep-all}
+.past-event-option[aria-pressed=true]{border:2px solid #1f5fa8;background:#eef5fd}
+.past-event-exit{padding:11px;border:1px solid #14263D;border-radius:10px;background:#14263D;color:#fff;font-weight:800;cursor:pointer}
+.past-event-note{margin:2px 0 0;font-size:12.5px;color:#5b6b79;line-height:1.45;word-break:keep-all}
+
+/* 11-24 ⑤ 사건 대응 상황 일지: 입력 칸이 기본 너비(약 20글자) 그대로라 좁은 열에서 상자 밖으로 넘쳤다 → 줄바꿈되는 칸 + 칸 너비 100% */
+.incident-journal-add{display:flex!important;flex-wrap:wrap;align-items:flex-end;gap:10px}
+.incident-journal-add>label{min-width:0;margin-top:0!important}
+.incident-journal-add>label:first-child{flex:0 1 150px}
+.incident-journal-add>label:nth-child(2){flex:1 1 240px}
+.incident-journal-add input{width:100%;min-width:0;box-sizing:border-box}
+.incident-journal-add>button{flex:none}
+.incident-manual input,.incident-manual textarea,.incident-form input,.incident-form textarea{max-width:100%;box-sizing:border-box}

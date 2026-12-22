@@ -1,0 +1,13 @@
+node_modules
+dist
+server.mjs
+.env*
+.git
+tmp
+tests
+android
+*.log
+scripts/build_portfolio.py
+docs/credential-locations.json
+*.pem
+*.key

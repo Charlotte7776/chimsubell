@@ -1,0 +1,28 @@
+/* 침수벨: selected calm mascot + a short, accessible location invitation. */
+.chimsubell-brand-mark{flex:none;object-fit:contain;vertical-align:middle}
+.app-shell .citizen-brand-row button:first-child{gap:9px}
+.dashboard-v3 .desk-brand>span{background:transparent!important}
+.dashboard-v3 .desk-brand .chimsubell-brand-mark{width:52px;height:52px}
+.current-region-button,.app-shell .home-topbar .home-header-actions .current-region-button,.dashboard-v3 .desk-location-actions .current-region-button{
+ position:relative;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ min-height:48px;padding:9px 14px;border:2px solid #185fb5;border-radius:14px;background:#1d6fd1;color:#fff;
+ font:inherit;font-size:15px;font-weight:800;line-height:1.3;cursor:pointer;box-shadow:0 3px 8px #1d6fd120;
+ transition:background-color .18s ease,box-shadow .18s ease,transform .15s ease;
+}
+.current-region-symbol{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:50%;background:#ffffff20}
+.current-region-button::after{content:'';position:absolute;inset:-3px;border:2px solid #2c79d3;border-radius:inherit;opacity:0;pointer-events:none}
+.current-region-button:hover:not(:disabled),.app-shell .home-topbar .home-header-actions .current-region-button:hover:not(:disabled),.dashboard-v3 .desk-location-actions .current-region-button:hover:not(:disabled){background:#185fb5;box-shadow:0 4px 12px #1d6fd130}
+.current-region-button:active:not(:disabled){transform:scale(.98)}
+.current-region-button:focus-visible{outline:3px solid #f0b429;outline-offset:4px}
+.current-region-button:disabled{cursor:progress;opacity:.75}
+.current-region-button[data-attention="on"]::after{animation:region-invitation-ring 1.4s ease-out 3}
+.current-region-button[data-attention="on"] .current-region-symbol{animation:region-invitation-icon 1.4s ease-in-out 3}
+.app-shell .senior-simple .senior-location.current-region-button{width:100%;justify-content:flex-start;background:#edf5ff;border:2px solid #4e8bd3;color:#193247;box-shadow:0 3px 10px #1d6fd112}
+.app-shell .senior-simple .senior-location.current-region-button:hover:not(:disabled){background:#e1eeff;color:#193247}
+.app-shell .senior-simple .senior-location.current-region-button .senior-location-hint{color:#155cae;font-weight:800}
+.dashboard-v3 .current-region-button{white-space:nowrap}
+@keyframes region-invitation-ring{0%,100%{opacity:0;transform:scale(1)}30%{opacity:.38}80%{opacity:0;transform:scale(1.035,1.10)}}
+@keyframes region-invitation-icon{0%,100%{transform:translateY(0)}40%{transform:translateY(-2px)}65%{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.current-region-button,.current-region-button::after,.current-region-symbol{animation:none!important;transition:none!important;transform:none!important}}
+@media(forced-colors:active){.current-region-button{border:2px solid ButtonText}.current-region-button:focus-visible{outline:3px solid Highlight}.current-region-button::after{display:none}}
+@container(max-width:350px){.app-shell .home-topbar .home-header-actions .current-region-button{padding:8px 9px;gap:6px;font-size:14px}}

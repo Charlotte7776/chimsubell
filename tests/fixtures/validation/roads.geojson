@@ -1,0 +1,105 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            128.614,
+            34.886
+          ],
+          [
+            128.624,
+            34.886
+          ]
+        ]
+      },
+      "properties": {
+        "id": "direct",
+        "from": "a",
+        "to": "b",
+        "direction": "both",
+        "startAt": "2026-08-17T00:00:00+09:00",
+        "endAt": "2026-08-17T23:59:00+09:00",
+        "availableAt": "2026-08-17T00:00:00+09:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            128.614,
+            34.886
+          ],
+          [
+            128.614,
+            34.891
+          ]
+        ]
+      },
+      "properties": {
+        "id": "west",
+        "from": "a",
+        "to": "c",
+        "direction": "both",
+        "startAt": "2026-08-17T00:00:00+09:00",
+        "endAt": "2026-08-17T23:59:00+09:00",
+        "availableAt": "2026-08-17T00:00:00+09:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            128.614,
+            34.891
+          ],
+          [
+            128.624,
+            34.891
+          ]
+        ]
+      },
+      "properties": {
+        "id": "north",
+        "from": "c",
+        "to": "d",
+        "direction": "both",
+        "startAt": "2026-08-17T00:00:00+09:00",
+        "endAt": "2026-08-17T23:59:00+09:00",
+        "availableAt": "2026-08-17T00:00:00+09:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            128.624,
+            34.891
+          ],
+          [
+            128.624,
+            34.886
+          ]
+        ]
+      },
+      "properties": {
+        "id": "east",
+        "from": "d",
+        "to": "b",
+        "direction": "both",
+        "startAt": "2026-08-17T00:00:00+09:00",
+        "endAt": "2026-08-17T23:59:00+09:00",
+        "availableAt": "2026-08-17T00:00:00+09:00"
+      }
+    }
+  ]
+}

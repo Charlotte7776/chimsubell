@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "2ace77279f2ada78:175",
+      "kind": "drainage_pump",
+      "name": "원대 지하차도 배수펌프장",
+      "sourceSha256": "2ace77279f2ada78865c3e53bd7d79f251f053597508f6e6dd9cecb8deafdb9b",
+      "sourceRow": 175,
+      "sourceFingerprint": "ddfa714111042916fecdf6c3f2e0b00fba09b59ee81afa01ed1a6ae4deb99452",
+      "reviewedAt": "2026-10-22",
+      "targetCode": "2723000000",
+      "correction": {
+        "field": "소재지지번주소",
+        "original": "대구광역시 중구 고성동2가 127-1",
+        "derived": "대구광역시 북구 고성동2가 127-1"
+      },
+      "method": "unique_official_legal_dong_with_agreeing_declared_district",
+      "basis": "공식 전체 법정동표에서 대구광역시 고성동2가는 북구에만 존재하고 원본 선언 지역도 북구. 지번 주소 중 중구 표기만 파생 입력에서 제외한다. 좌표·필지 일치의 증명은 아니다.",
+      "officialCodeEvidence": {
+        "url": "https://www.code.go.kr/stdcode/regCodeL.do",
+        "sha256": "44a3fe4cacf88ce98e35fb883807d2725b589f427ff4d73ee40b914d1286bacd",
+        "code": "2723010400",
+        "name": "대구광역시 북구 고성동2가",
+        "row": 6255
+      },
+      "additionalSourceUrl": null,
+      "geometryMembershipVerified": false
+    },
+    {
+      "id": "3cc9dc9420de9aa7:1306",
+      "kind": "pedestrian_overpass",
+      "name": "갈미제4육교",
+      "sourceSha256": "3cc9dc9420de9aa7d17ca73a85deac3b59908956a22eb08955689cca1536b09e",
+      "sourceRow": 1306,
+      "sourceFingerprint": "f137b1ef2fc242ab1550a54f134abb853e54efa564676ffaf3ddccc0eee27fd0",
+      "reviewedAt": "2026-10-22",
+      "targetCode": "4143000000",
+      "correction": {
+        "field": "소재지도로명주소",
+        "original": "경기도의왕시 계원대학로 34",
+        "derived": "경기도 의왕시 계원대학로 34"
+      },
+      "method": "whitespace_only_exact_official_prefix",
+      "basis": "공식 경기도 의왕시 명칭과 공백 제거 후 완전히 동일한 주소 접두부. 철자나 글자를 바꾸지 않고 공백 하나만 복원한다.",
+      "officialCodeEvidence": {
+        "url": "https://www.code.go.kr/stdcode/regCodeL.do",
+        "sha256": "44a3fe4cacf88ce98e35fb883807d2725b589f427ff4d73ee40b914d1286bacd",
+        "code": "4143000000",
+        "name": "경기도 의왕시",
+        "row": 9446
+      },
+      "additionalSourceUrl": null,
+      "geometryMembershipVerified": false
+    },
+    {
+      "id": "3cc9dc9420de9aa7:1195",
+      "kind": "pedestrian_overpass",
+      "name": "미동초교 앞 보도육교",
+      "sourceSha256": "3cc9dc9420de9aa7d17ca73a85deac3b59908956a22eb08955689cca1536b09e",
+      "sourceRow": 1195,
+      "sourceFingerprint": "b758dca24bc8e259211154400c43d6f060d33e4e67bd6e7af6e12dc741856666",
+      "reviewedAt": "2026-10-22",
+      "targetCode": "1141000000",
+      "correction": {
+        "field": "소재지도로명주소",
+        "original": "서을특별시 서대문구 충정로 53",
+        "derived": "서울특별시 서대문구 충정로 53"
+      },
+      "method": "source_pinned_typo_review_with_independent_official_reference",
+      "basis": "서울특별시의회 제331회 도시안전건설위원회 제1차 회의록(2025-06-16)에서 미동초교 앞 보도육교를 서대문구로 명시. 원본 관리기관·제공기관 표기도 서울특별시 서대문구로 일치. 서을 오기만 해당 원본 행의 파생 입력에서 정정.",
+      "officialCodeEvidence": {
+        "url": "https://www.code.go.kr/stdcode/regCodeL.do",
+        "sha256": "44a3fe4cacf88ce98e35fb883807d2725b589f427ff4d73ee40b914d1286bacd",
+        "code": "1141000000",
+        "name": "서울특별시 서대문구",
+        "row": 599
+      },
+      "additionalSourceUrl": "https://mas.smc.seoul.kr/record/recordView.do?key=0afaed773f0cf039ba7d4dc9d8d503efb73e5eed7c9e9d7ea87f05d69f2e8db6c4395045e788f419",
+      "geometryMembershipVerified": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "침수벨(RainPath) 지역 침수 위험 알림·대피 정보",
+  "short_name": "침수벨",
+  "description": "우리 동네 침수 위험 알림. 침수 위험·대피시설·경로 검사 정보를 확인하는 시범 서비스",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#EAF3FF",
+  "theme_color": "#EAF3FF",
+  "lang": "ko-KR",
+  "icons": [
+    {
+      "src": "/brand/chimsubell/chimsubell-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "prefer_related_applications": false
+}

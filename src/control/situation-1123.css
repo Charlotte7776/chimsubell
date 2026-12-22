@@ -1,0 +1,98 @@
+/* 11-23 관제 AI 상황 요약 */
+.situation-brief{margin:12px 0;border-left:4px solid #6d28d9}
+.situation-brief header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.situation-brief header h2{display:flex;align-items:center;gap:6px;margin:0;font-size:17px}
+.situation-brief header h2 svg{color:#6d28d9}
+.situation-source{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#ede9fe;color:#5b21b6}
+.situation-source.rule{background:#f1f5f9;color:#475569}
+.situation-brief header button{margin-left:auto;display:inline-flex;align-items:center;gap:4px;border:1px solid #d6d3e9;background:#fff;border-radius:7px;padding:4px 9px;font-size:13px;cursor:pointer}
+.situation-brief ol{margin:10px 0 6px;padding-left:22px;display:grid;gap:4px;font-size:15px;line-height:1.45;word-break:keep-all}
+.situation-check{margin:6px 0;padding:7px 10px;border-radius:8px;background:#fef3c7;color:#713f12;font-size:14px;word-break:keep-all}
+.situation-check b{margin-right:6px}
+.situation-wait{color:#64748b;margin:10px 0}
+.situation-brief small{color:#64748b;font-size:12px}
+/* 11-24 사용자 요청: 카드에 안쪽 여백이 없어 글자가 테두리에 붙거나 넘쳐 보였다 → 본문·확인줄·각주에 좌우 여백, 줄바꿈 허용 */
+.dashboard-v3 .situation-brief>ol{margin:12px 20px 8px;padding-left:20px;overflow-wrap:anywhere}
+.dashboard-v3 .situation-brief>.situation-check{margin:8px 16px;overflow-wrap:anywhere}
+.dashboard-v3 .situation-brief>.situation-wait{margin:12px 20px}
+.dashboard-v3 .situation-brief>small{display:block;padding:4px 20px 16px;line-height:1.5;overflow-wrap:anywhere;color:#4f6475}
+.dashboard-v3 .situation-brief header button{margin-left:auto}
+/* 12-07 AI 의견 */
+.risk-opinion{margin:12px 0;border-left:4px solid #0f766e}
+.risk-opinion header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.risk-opinion header h2{display:flex;align-items:center;gap:6px;margin:0;font-size:17px}
+.risk-opinion header h2 svg{color:#0f766e}
+.risk-opinion header button{margin-left:auto;display:inline-flex;align-items:center;gap:4px;border:1px solid #cbd5e1;background:#fff;border-radius:7px;font-size:13px;cursor:pointer}
+/* 12-07 사용자: 글을 줄이고 모양·기호·아이콘으로 바로 판단 */
+.risk-opinion header button{padding:6px 9px}
+.risk-opinion-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:8px;margin:12px 16px 8px}
+.risk-opinion-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 6px;border-radius:12px;background:#f8fafc;border:2px solid #e2e8f0;color:#334155}
+.risk-opinion-who{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#64748b}
+.risk-opinion-tile .control-risk-shape{font-size:30px;line-height:1.1;font-weight:800}
+.risk-opinion-tile strong{font-size:20px;font-weight:800}
+.risk-opinion-tile .risk-opinion-empty{color:#94a3b8;font-size:18px;padding-top:12px}
+.risk-opinion-tile[data-level="위험"]{background:#fef2f2;border-color:#fca5a5;color:#b91c1c}
+.risk-opinion-tile[data-level="경계"]{background:#fff7ed;border-color:#fdba74;color:#c2410c}
+.risk-opinion-tile[data-level="주의"]{background:#fefce8;border-color:#fde047;color:#a16207}
+.risk-opinion-tile[data-level="낮음"]{background:#f0fdf4;border-color:#86efac;color:#15803d}
+.risk-opinion-mark{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:64px;font-size:30px;font-weight:900;line-height:1;border-radius:12px;color:#475569}
+.risk-opinion-mark small{margin-top:4px;font-size:12px;font-weight:800;white-space:nowrap;color:inherit!important}
+.risk-opinion-mark.agree{color:#047857}
+.risk-opinion-mark.check{background:#dc2626;color:#fff;padding:6px}
+.risk-opinion-mark.note,.risk-opinion-mark.none,.risk-opinion-mark.busy{color:#64748b}
+.risk-opinion-chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 16px 6px;padding:0;list-style:none}
+.risk-opinion-chips li{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;background:#f1f5f9;border:1px solid #e2e8f0;font-size:14px;font-weight:700;color:#1e293b}
+.risk-opinion-chips li svg{color:#0f766e}
+.risk-opinion-watch{display:flex;align-items:center;gap:6px;margin:6px 16px;padding:7px 10px;border-radius:8px;background:#fef3c7;color:#713f12;font-size:14px;font-weight:600;word-break:keep-all;overflow-wrap:anywhere}
+.risk-opinion-watch svg{flex:none}
+.risk-opinion-more{margin:2px 18px 4px;font-size:13px;color:#475569}
+.risk-opinion-more summary{cursor:pointer;font-weight:700}
+.risk-opinion-more ul{margin:4px 0 0;padding-left:18px;display:grid;gap:2px;word-break:keep-all;overflow-wrap:anywhere}
+.risk-opinion-note{margin:6px 18px;color:#64748b;font-size:13px}
+.risk-opinion-foot{display:block;padding:2px 18px 12px;color:#64748b;font-size:12px}
+/* 12-07 담당자 단계 올리기(올리기만·3시간) */
+.level-raise{margin:8px 16px 4px;padding:8px 10px;border-radius:10px;border:1px dashed #cbd5e1;background:#fff;display:grid;gap:6px}
+.level-raise.on{border:2px solid #b91c1c;background:#fef2f2}
+.level-raise.on[data-level="경계"]{border-color:#c2410c;background:#fff7ed}
+.level-raise.on[data-level="주의"]{border-color:#a16207;background:#fefce8}
+.level-raise-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.level-raise-row.emphasize .level-raise-label{color:#b91c1c}
+.level-raise-label{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;color:#334155;margin-right:2px}
+.level-raise button{display:inline-flex;align-items:center;gap:4px;border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:5px 11px;font-size:14px;font-weight:700;cursor:pointer;color:#1e293b}
+.level-raise button .control-risk-shape{font-size:15px}
+.level-raise button[data-level="위험"]{color:#b91c1c;border-color:#fca5a5}
+.level-raise button[data-level="경계"]{color:#c2410c;border-color:#fdba74}
+.level-raise button[data-level="주의"]{color:#a16207;border-color:#fde047}
+.level-raise button.suggest{box-shadow:0 0 0 2px #fecaca}
+.level-raise button.picked{background:#1e293b;color:#fff;border-color:#1e293b}
+.level-raise button.primary{background:#b91c1c;color:#fff;border-color:#b91c1c}
+.level-raise button:disabled{opacity:.6;cursor:wait}
+.level-raise-active{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.level-raise-badge{display:inline-flex;align-items:center;gap:5px;font-size:16px;color:#b91c1c}
+.level-raise.on[data-level="경계"] .level-raise-badge{color:#c2410c}
+.level-raise.on[data-level="주의"] .level-raise-badge{color:#a16207}
+.level-raise-meta{font-size:13px;color:#475569;overflow-wrap:anywhere}
+.level-raise-actions{display:inline-flex;gap:6px;margin-left:auto}
+.level-raise-form{display:grid;gap:6px}
+.level-raise-form label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#334155}
+.level-raise-form label span{min-width:30px}
+.level-raise-form input{flex:1;min-width:0;border:1px solid #cbd5e1;border-radius:7px;padding:6px 8px;font-size:14px}
+.level-raise-msg{margin:0;color:#b91c1c;font-size:13px;font-weight:700}
+.level-raise-foot{color:#64748b;font-size:12px}
+/* 12-07 사용자: AI 의견·단계 올리기도 시민 앱 신호등과 똑같이 */
+.traffic-light.size-sm{gap:4px;padding:4px 7px}.traffic-light.size-sm .lamp{width:13px;height:13px}
+.risk-opinion-tile .traffic-light{margin:4px 0 2px}
+.risk-opinion .traffic-light .lamp.on{animation-iteration-count:3!important}
+.level-raise .traffic-light .lamp.on{animation:none!important}
+.level-raise button.level-raise-light{padding:4px 12px 4px 5px;gap:7px}
+.level-raise button.level-raise-light b{font-size:15px}
+.level-raise button.level-raise-light.picked{background:#1e293b;color:#fff;border-color:#1e293b}
+.level-raise button.primary .traffic-light{background:#1f2a36}
+.level-raise-badge .traffic-light{margin-right:2px}
+.level-raise-duration{display:flex;flex-wrap:wrap;align-items:center;gap:5px}
+.level-raise-duration button{padding:4px 10px;font-size:13px}
+.level-raise-field{display:inline-flex;align-items:center;gap:3px;min-width:34px;font-size:13px;font-weight:700;color:#334155}
+.level-raise-custom{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:#334155}
+.level-raise-custom input{width:56px;border:1px solid #cbd5e1;border-radius:7px;padding:4px 6px;font-size:14px}
+.risk-opinion.risk-opinion-focus{box-shadow:0 0 0 4px #fca5a5;transition:box-shadow .2s}
+.level-raise-locked{display:flex;align-items:center;gap:5px;margin:4px 18px;color:#64748b;font-size:13px}

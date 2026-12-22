@@ -1,0 +1,78 @@
+/* 10-31 가족 이용자 2차 의견 반영: 블러 배경, 스켈레톤 로딩, 확인 추임새, 픽토그램 카드. 판단 로직·자료·동의 흐름은 건드리지 않는다. */
+
+/* 앞 창이 뜨면 뒷 화면은 흐리게(글래스모피즘) */
+dialog.location-introduction::backdrop,dialog.location-consent-dialog::backdrop,dialog.location-dialog::backdrop{background:#16324c55;backdrop-filter:blur(7px) saturate(.9);-webkit-backdrop-filter:blur(7px) saturate(.9)}
+.location-introduction{background:#ffffffee;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.region-confirmation p.region-confirmation-label{display:flex;flex-direction:column;gap:4px;font-size:26px;text-align:center;padding:18px 16px;margin:14px 0 10px}
+.region-confirmation p.region-confirmation-label small{font-size:14px;font-weight:600;color:#476482}
+.region-confirmation p:not(.region-confirmation-label){text-align:center;margin:0 0 18px}
+.location-introduction .introduction-later.introduction-gps{color:#b3261e;font-weight:700}
+
+/* 동의 창: 한 줄 + 예/아니오, 자세한 안내는 접기 */
+.location-consent-lead{font-size:18px;font-weight:650;color:#172c43}
+.location-consent-details{margin-top:8px;border:1px solid #d6e1ea;border-radius:10px;padding:0 12px;font-size:14px;color:#3f5469}
+.location-consent-details summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:#2159a8;font-weight:650}
+.location-consent-details p{margin:8px 0}
+
+/* 확인 추임새 */
+.confirm-button{position:relative;transition:background-color .18s ease,border-color .18s ease}
+.confirm-button.confirm-busy{opacity:.9;cursor:progress}
+.confirm-button.confirm-done,.confirm-button.confirm-done:disabled{background:#157347!important;border-color:#157347!important;color:#fff!important;opacity:1!important;cursor:default}
+.confirm-button.confirm-done svg{animation:confirm-pop .3s ease-out}
+@keyframes confirm-pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.display-saved-flash{display:flex;align-items:center;gap:6px;margin:10px 0 0;color:#157347;font-weight:750;animation:confirm-pop .25s ease-out}
+
+/* 스켈레톤 로딩 */
+.skeleton-card{display:flex;flex-direction:column;gap:12px;padding:20px;border:1px solid #d6e1ea;border-radius:16px;background:#fff}
+.skeleton{display:block;height:16px;border-radius:8px;background:linear-gradient(90deg,#e6edf3 25%,#f4f8fb 50%,#e6edf3 75%);background-size:200% 100%;animation:skeleton-shimmer 1.3s ease-in-out infinite}
+.skeleton-title{height:30px;width:55%;margin-bottom:6px}.skeleton-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skeleton-screen{display:flex;flex-direction:column;gap:16px;padding:18px}
+@keyframes skeleton-shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.skeleton,.confirm-button.confirm-done svg,.display-saved-flash{animation:none!important}}
+
+/* 상단 브랜드·모드 버튼 */
+.citizen-brand-row button:first-child svg{color:#1d6fd1}
+.citizen-brand-row button[aria-pressed] svg{width:26px;height:26px}
+.senior-view .primary-navigation button svg{width:30px;height:30px}
+
+/* 어르신 첫 화면: 큰 지역 카드 */
+.senior-simple .senior-location{align-items:center;border:2px solid #b7cce4;background:#f7faff;border-radius:16px;padding:14px}
+.senior-simple .senior-location>svg:first-child{color:#2159a8}
+.senior-simple .senior-location small{font-size:17px;margin-bottom:2px}
+.senior-simple .senior-location strong{font-size:27px;line-height:1.3}
+.senior-simple .senior-location-hint{margin:0;font-size:17px;line-height:1.25;text-align:center;flex:none}
+
+/* 어르신 첫 화면: 픽토그램 + 한 문장 카드 */
+.senior-status{align-items:center;text-align:center;gap:8px;border-width:2px}
+.senior-status .senior-eyebrow{display:flex;align-items:center;gap:8px;align-self:flex-start;font-size:18px;font-weight:750;color:#425d70}
+.senior-status .senior-headline{display:flex;align-items:center;justify-content:center;gap:10px;font-size:34px;line-height:1.3;font-weight:900;letter-spacing:-.03em;margin:4px 0 0;color:#193247}
+.senior-status .senior-action-line{font-size:25px;line-height:1.45;font-weight:800;color:#193247;word-break:keep-all}
+.senior-status .senior-stage{align-self:stretch;font-size:17px}
+.senior-status .senior-caption{font-size:17px}
+.senior-status.elevated{background:#fff1ee;border-color:#d64533}
+.senior-status.elevated .senior-eyebrow,.senior-status.elevated .senior-headline{color:#b3261e}
+.senior-status.elevated .senior-action-line{color:#6d1a10}
+.senior-status.level-주의{border-color:#d9a441;background:#fff9ec}.senior-status.level-주의 .senior-headline{color:#8a5a00}
+.senior-status.level-pending{border-color:#8fa6ba;background:#f3f6f9}.senior-status.level-pending .senior-headline{color:#3f5469}
+.senior-status.level-낮음 .senior-headline{color:#1f5f8b}
+.senior-status .senior-speech{width:100%}
+.senior-status.elevated .senior-home button.senior-speech-button,.senior-status.elevated .senior-speech-button{background:#10233e;color:#fff;border-color:#10233e}
+.senior-call-119{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;margin-top:4px;border:2px solid #b3261e;border-radius:14px;background:#fff;color:#b3261e;font-size:23px;font-weight:800;text-decoration:none}
+.senior-home button.senior-primary svg:first-child{width:30px;height:30px}
+
+/* 일반 모드도 카드형·글 줄이기 */
+.app-shell .home-page-heading h1{font-size:22px}.app-shell .home-page-heading p{display:none}
+.home-task-grid button{align-items:center;text-align:center;gap:6px;padding:16px 10px}
+.app-shell .senior-call-119.senior-call-city,.senior-call-city{font-size:18px;border-color:#52677d;color:#243b53}.senior-call-city span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}.senior-call-city small{font-size:14px;font-weight:600;color:#52677d}
+/* 첫 방문 창 머리: 로고 + 슬로건(첫 화면에만) */
+.location-introduction .introduction-brand{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:0}.location-introduction .introduction-brand span{display:flex;flex-direction:column;gap:2px}.location-introduction .introduction-brand strong{font-size:20px;font-weight:800;color:#243b53;letter-spacing:-.3px}.location-introduction .introduction-brand small{font-size:13px;color:#52677d;line-height:1.4}
+/* 도보 탭: 카카오맵 도보 길찾기 넘김 */
+.walk-handoff{display:flex;flex-direction:column;gap:10px}.walk-handoff h3{display:flex;align-items:center;gap:8px}.walk-handoff h3 svg{color:#1d6fd1;flex:none}.walk-handoff .handoff-destination{font-size:18px;font-weight:750;color:#243b53;margin:0}.walk-handoff .handoff-warning{margin:0;padding:12px 14px;border-radius:12px;background:#fff4e5;border:1px solid #f5d9a8;color:#5b4318;font-size:14px;line-height:1.7}.walk-handoff>p{margin:0}.walk-handoff .handoff-ack{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.6;color:#435b73;margin:4px 0}.walk-handoff .handoff-ack input{width:22px;height:22px;flex:none;margin-top:2px}.walk-handoff .primary-button,.walk-handoff .secondary-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;text-decoration:none}.walk-handoff .handoff-device-note,.walk-handoff [role=status]{font-size:13px;color:#52677d;margin:0}.walk-handoff small{font-size:12px;line-height:1.6;color:#7c8da2}
+.home-task-grid button svg{width:34px;height:34px;color:#225ba8}.home-task-grid strong{font-size:17px}.home-task-grid span{font-size:12px}
+.app-shell .map-priority-warning{display:flex;align-items:center;gap:10px;font-size:18px}
+.onboarding-logo{display:flex;justify-content:center;margin:0 auto 8px}.citizen-brand-row button:first-child svg{flex:none}.onboarding-page h1{font-size:40px;font-weight:900;letter-spacing:-.03em}
+.onboarding-slogan{font-size:18px;font-weight:700;color:#1d4d86;margin:4px 0 2px}
+.standard-speech .senior-speech-button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:2px solid #075985;border-radius:12px;background:#fff;color:#075985;font-size:17px;font-weight:750}
+.standard-speech .senior-speech-button[aria-pressed=true]{background:#075985;color:#fff}.standard-speech .senior-speech-text{margin:8px 0 0;font-size:16px;font-weight:650}
+.senior-mode-toggle .toggle-icon{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:14px;background:#e6f0fb;color:#1d4d86}
+.senior-mode-toggle.voice-toggle{margin-top:12px}

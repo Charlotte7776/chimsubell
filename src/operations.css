@@ -1,0 +1,35 @@
+.operations-workspace{max-width:1080px;margin:auto;padding:34px 24px 60px}.operations-workspace>header{display:grid;gap:14px;margin-bottom:24px}.operations-workspace h1{font-size:30px}.operations-workspace>section{margin-bottom:20px}.operations-workspace p,.operations-content p{line-height:1.7;overflow-wrap:anywhere}.operations-workspace footer{color:#64788c;padding-top:20px}.operations-content{padding:20px;display:grid;gap:16px}.operations-form{display:grid;gap:16px}.operations-form label{display:grid;gap:7px;font-size:14px;font-weight:650}.operations-form input:not([type=checkbox]),.operations-form select,.operations-form textarea{width:100%;min-width:0;min-height:46px;border:1px solid #cbd8e3;border-radius:9px;background:white;color:#1c344b;padding:10px;font:inherit}.operations-form textarea{resize:vertical;line-height:1.7}.operations-form input:focus-visible,.operations-form textarea:focus-visible{outline:3px solid #80adff}.operations-form .consent-line{display:flex;align-items:flex-start;gap:10px;font-size:14px;font-weight:400;line-height:1.7}.consent-line input{flex:none;width:22px;height:22px;margin-top:3px}.operations-buttons{display:flex;flex-wrap:wrap;gap:10px}.operations-record{border:1px solid #dce5ed;background:#f9fbfd;padding:20px;border-radius:12px;margin-top:16px}.operations-record small,.report-location small{display:block;color:#61748a;line-height:1.65;overflow-wrap:anywhere}.report-location{display:grid;gap:10px;background:#eef4ff;padding:14px;border-radius:10px}.report-screen .mobile-heading{display:grid;gap:15px}.report-screen .mobile-heading button{justify-self:start}.report-screen main{overflow:auto;padding-bottom:100px}.operations-content code{font-size:12px;word-break:break-all}.community-notice{font-size:13px;line-height:1.7;padding:12px;border-radius:10px;background:#fff5e5;color:#79551d}.facility-evidence{display:grid;gap:4px;font-size:12px;line-height:1.65;color:#526a7f;margin-top:10px}.facility-evidence p{overflow-wrap:anywhere}@media(max-width:600px){.operations-workspace{padding:22px 16px 44px}.operations-workspace h1{font-size:24px}.operations-form label{font-size:16px}.operations-record{padding:15px}.operations-buttons>*{flex:1}.operations-content{padding:16px}}
+
+/* 11-11 시민 제보 검토 카드 가독성 */
+.report-counts{display:flex;flex-wrap:wrap;gap:8px 16px;margin:4px 0 12px;font-size:15px;color:#586D7D}
+.report-counts strong{color:#17364B}.report-counts .tone-alert{color:#B43A48}
+.report-card{border-left:5px solid #C9D6E0}
+.report-card.tone-alert{border-left-color:#D9485A;background:#FFF8F8}
+.report-card.tone-ok{border-left-color:#1E8A5F}
+.report-card.report-done{opacity:.85}
+.report-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:6px}
+.report-type{font-size:18px;font-weight:800;color:#17364B}
+.report-type-지하차도::before{content:'🚇 '}.report-type-침수::before{content:'🌊 '}.report-type-통제::before{content:'⛔ '}
+.report-status{border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.report-status.tone-alert{background:#FCEBEE;color:#B43A48}.report-status.tone-ok{background:#E4F3EC;color:#157354}.report-status.tone-muted{background:#EEF2F5;color:#586D7D}
+.report-ago{font-size:14px;color:#17364B;font-weight:600}
+.report-expiry{font-size:13px;color:#A56B14;background:#FBF1DF;border-radius:6px;padding:2px 8px}
+.report-text{font-size:17px;line-height:1.55;color:#17364B;margin:6px 0 10px}
+.report-where{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:14px;color:#586D7D;margin-bottom:8px}
+.report-where a{color:#1D6FD1;font-weight:700;text-decoration:none}.report-where small{width:100%;color:#8A9AA7}
+.report-result{font-size:14px;color:#17364B;background:#F2F6F9;border-radius:8px;padding:8px 10px}
+.report-done-list{margin-top:12px}.report-done-list>summary{cursor:pointer;font-weight:700;color:#586D7D;padding:8px 0}
+.operator-report-media .attachment-previews{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:6px}
+.attachment-thumb{padding:0;border:1px solid #D7E3EC;border-radius:10px;overflow:hidden;background:#fff;cursor:zoom-in}
+.attachment-thumb img{display:block;width:100%;height:140px;object-fit:cover}
+.operator-report-media video{width:100%;max-height:220px;border-radius:10px;background:#000}
+.attachment-zoom{position:fixed;inset:0;z-index:1000;background:rgba(10,20,30,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:zoom-out;padding:16px}
+.attachment-zoom img{max-width:100%;max-height:85vh;border-radius:8px}.attachment-zoom span{color:#fff;font-size:13px}
+.operator-report-media .attachment-previews{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.operator-report-media .attachment-thumb img{width:100%!important;height:200px!important;max-height:none!important;object-fit:cover!important;background:none!important}
+.report-field-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-weight:700;font-size:14px;color:#17364B}
+.draft-button{padding:6px 12px!important;font-size:13px!important;min-height:0!important}
+.draft-note{display:block;color:#6B4FA0;font-size:13px;margin-top:4px}
+.basis-chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.basis-chip{border:1px solid #C9D6E0;background:#fff;border-radius:999px;padding:4px 10px;font-size:13px;color:#17364B;cursor:pointer}
+.basis-chip:hover{background:#E8F1FC;border-color:#1D6FD1}

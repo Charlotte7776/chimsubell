@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "region": "거제시",
+  "complete": false,
+  "sourceUrl": "https://www.data.go.kr/data/15081955/fileData.do",
+  "referenceDate": "2025-12-31",
+  "retrievedAt": "2026-10-15T10:24:21.998Z",
+  "sourceSha256": "b6dc7f69033913dd1fe60471c9532d8b96009bbe471d5027a3e62ece129d8f68",
+  "items": [
+    {
+      "id": "molit-eceef21dc68d",
+      "name": "아양지하차도",
+      "start": {
+        "lat": 34.861651,
+        "lng": 128.706119
+      },
+      "end": {
+        "lat": 34.860621,
+        "lng": 128.709132
+      },
+      "registeredLengthM": 300,
+      "quality": "endpoint-approximation"
+    },
+    {
+      "id": "molit-4fa7395f6e30",
+      "name": "귀목정지하차도",
+      "start": {
+        "lat": 34.862588,
+        "lng": 128.58236
+      },
+      "end": {
+        "lat": 34.862541,
+        "lng": 128.582143
+      },
+      "registeredLengthM": 21,
+      "quality": "endpoint-approximation"
+    },
+    {
+      "id": "molit-2ec4b8f78a68",
+      "name": "수창아파트 앞 지하차도",
+      "start": {
+        "lat": 34.889988,
+        "lng": 128.596528
+      },
+      "end": {
+        "lat": 34.889688,
+        "lng": 128.596383
+      },
+      "registeredLengthM": 25.7,
+      "quality": "endpoint-approximation"
+    },
+    {
+      "id": "molit-e3055ebe2ca4",
+      "name": "옥산지하차도",
+      "start": {
+        "lat": 34.880394,
+        "lng": 128.578458
+      },
+      "end": {
+        "lat": 34.880449,
+        "lng": 128.578735
+      },
+      "registeredLengthM": 27,
+      "quality": "endpoint-approximation"
+    },
+    {
+      "id": "molit-7e69af5a5b30",
+      "name": "코아루 앞 지하차도",
+      "start": {
+        "lat": 34.88876,
+        "lng": 128.605438
+      },
+      "end": {
+        "lat": 34.888497,
+        "lng": 128.60525
+      },
+      "registeredLengthM": 30,
+      "quality": "endpoint-approximation"
+    },
+    {
+      "id": "molit-e2daebd0fa3a",
+      "name": "화원1지하차도",
+      "start": {
+        "lat": 34.870405,
+        "lng": 128.580194
+      },
+      "end": {
+        "lat": 34.870564,
+        "lng": 128.580432
+      },
+      "registeredLengthM": 27,
+      "quality": "endpoint-approximation"
+    },
+    {
+      "id": "molit-86a215c711f9",
+      "name": "화원2지하차도",
+      "start": {
+        "lat": 34.866427,
+        "lng": 128.581685
+      },
+      "end": {
+        "lat": 34.866377,
+        "lng": 128.581342
+      },
+      "registeredLengthM": 23,
+      "quality": "endpoint-approximation"
+    },
+    {
+      "id": "molit-0ad51fd4ad57",
+      "name": "장평지하차도",
+      "start": {
+        "lat": 34.889569,
+        "lng": 128.609052
+      },
+      "end": {
+        "lat": 34.887469,
+        "lng": 128.609066
+      },
+      "registeredLengthM": 54.9,
+      "quality": "length-conflict"
+    }
+  ]
+}

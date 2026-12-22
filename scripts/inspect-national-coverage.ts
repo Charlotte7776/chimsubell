@@ -1,0 +1,10 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {queryRegions,regionProvinces,canonicalProvince} from '../src/domain/nationalRegions';
+import {facilityMatches} from '../src/server/nationalService';
+const root='../../../output/national-integration-20261021/';
+const s=JSON.parse(await readFile(root+'shelters-national.json','utf8'));
+const rows=regionProvinces.map(province=>{const region=queryRegions.find(r=>r.province===province&&!r.district)!;return {province,queryPoints:queryRegions.filter(r=>r.province===province).length,facilityMatches:s.items.filter((i:any)=>facilityMatches(region,i)).length};});
+const unmatched=s.items.filter((i:any)=>!regionProvinces.some(p=>facilityMatches(queryRegions.find(r=>r.province===p&&!r.district)!,i)));
+const legacyNames=unmatched.filter((i:any)=>['전라남도','광주광역시'].includes(canonicalProvince(i.province||i.address.split(/\s+/)[0]||''))).length;
+const report={sourceCount:s.totalCount,coordinateFormatAccepted:s.items.length,invalidCoordinates:s.invalidCount,blankOriginalProvince:s.items.filter((i:any)=>!i.province).length,matched:rows.reduce((a,b)=>a+b.facilityMatches,0),unmatched:unmatched.length,legacyProvinceNameUnmatched:legacyNames,unmatchedNotDropped:true,rows};
+await writeFile(root+'regional-coverage.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report));

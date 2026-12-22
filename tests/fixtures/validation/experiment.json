@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "title": "거제 합성 사건 · 수용/평가/도로 검증",
+  "cutoff": 65,
+  "frozenAt": "2026-09-07T00:00:00Z",
+  "trainEventIds": [],
+  "testEventIds": [
+    "synthetic-geoje-validation"
+  ],
+  "lookbackMinutes": 60,
+  "samples": [
+    {
+      "eventId": "synthetic-geoje-validation",
+      "areaId": "gohyeon-test",
+      "at": "2026-08-17T09:00:00+09:00",
+      "location": [
+        128.619,
+        34.886
+      ]
+    },
+    {
+      "eventId": "synthetic-geoje-validation",
+      "areaId": "gohyeon-test",
+      "at": "2026-08-17T09:20:00+09:00",
+      "location": [
+        128.619,
+        34.886
+      ]
+    },
+    {
+      "eventId": "synthetic-geoje-validation",
+      "areaId": "gohyeon-test",
+      "at": "2026-08-17T09:40:00+09:00",
+      "location": [
+        128.619,
+        34.886
+      ]
+    },
+    {
+      "eventId": "synthetic-geoje-validation",
+      "areaId": "gohyeon-test",
+      "at": "2026-08-17T10:00:00+09:00",
+      "location": [
+        128.619,
+        34.886
+      ]
+    },
+    {
+      "eventId": "synthetic-geoje-validation",
+      "areaId": "gohyeon-test",
+      "at": "2026-08-17T10:20:00+09:00",
+      "location": [
+        128.619,
+        34.886
+      ]
+    },
+    {
+      "eventId": "synthetic-geoje-validation",
+      "areaId": "gohyeon-test",
+      "at": "2026-08-17T10:40:00+09:00",
+      "location": [
+        128.619,
+        34.886
+      ]
+    }
+  ],
+  "routeCases": [
+    {
+      "id": "normal",
+      "eventId": "synthetic-geoje-validation",
+      "at": "2026-08-17T09:00:00+09:00",
+      "originNode": "a",
+      "destinationNode": "b",
+      "controlsComplete": true,
+      "controlsCheckedAt": "2026-08-17T09:00:00+09:00"
+    },
+    {
+      "id": "delayed-flood-report",
+      "eventId": "synthetic-geoje-validation",
+      "at": "2026-08-17T10:05:00+09:00",
+      "originNode": "a",
+      "destinationNode": "b",
+      "controlsComplete": true,
+      "controlsCheckedAt": "2026-08-17T10:05:00+09:00"
+    },
+    {
+      "id": "detour",
+      "eventId": "synthetic-geoje-validation",
+      "at": "2026-08-17T10:10:00+09:00",
+      "originNode": "a",
+      "destinationNode": "b",
+      "controlsComplete": true,
+      "controlsCheckedAt": "2026-08-17T10:10:00+09:00"
+    },
+    {
+      "id": "all-blocked",
+      "eventId": "synthetic-geoje-validation",
+      "at": "2026-08-17T10:25:00+09:00",
+      "originNode": "a",
+      "destinationNode": "b",
+      "controlsComplete": true,
+      "controlsCheckedAt": "2026-08-17T10:25:00+09:00"
+    },
+    {
+      "id": "outage",
+      "eventId": "synthetic-geoje-validation",
+      "at": "2026-08-17T09:20:00+09:00",
+      "originNode": "a",
+      "destinationNode": "b",
+      "controlsComplete": false,
+      "controlsCheckedAt": "2026-08-17T09:20:00+09:00"
+    }
+  ]
+}

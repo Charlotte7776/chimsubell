@@ -1,0 +1,71 @@
+/* 11-01 위험 단계 색 통일(사용자 지시): 낮음=녹색, 주의·경계=노랑, 위험=빨강, 판단 보류=회색.
+   앱(일반·어르신)과 관제 웹 공통. main.tsx 마지막 import 라 기존 파란 '낮음'·갈색 '주의' 색을 덮어쓴다.
+   대피시설 버튼은 '안전 녹색'과 겹치지 않도록 연한 민트, 지도 버튼은 '경보 노랑'과 겹치지 않도록 연한 파랑. */
+:root{
+  --risk-safe:#1f7a52;--risk-safe-ink:#145c3d;--risk-safe-bg:#e9f7ee;--risk-safe-line:#9fd1b7;
+  --risk-watch:#d9a400;--risk-watch-ink:#7a5600;--risk-watch-bg:#fff7d6;--risk-watch-line:#ecd27a;
+  --risk-danger:#c62828;--risk-danger-ink:#a91d1d;--risk-danger-bg:#fdeeec;--risk-danger-line:#f0a9a2;
+  --risk-pending:#6b7f93;--risk-pending-ink:#3f5469;--risk-pending-bg:#f1f4f8;--risk-pending-line:#c3cfdb;
+}
+/* ---- 일반 홈 위험 카드 ---- */
+.app-shell .home-risk-card[data-level=낮음]{background:var(--risk-safe-bg);border-color:var(--risk-safe-line);border-top-color:var(--risk-safe)}
+.app-shell .home-risk-card[data-level=낮음] .home-risk-row h1,.app-shell .home-risk-card[data-level=낮음] .home-risk-score strong{color:var(--risk-safe-ink)}
+.app-shell .home-risk-card[data-level=주의],.app-shell .home-risk-card.risk-elevated[data-level=경계]{background:var(--risk-watch-bg);border-color:var(--risk-watch-line);border-top-color:var(--risk-watch)}
+.app-shell .home-risk-card[data-level=주의] .home-risk-row h1,.app-shell .home-risk-card[data-level=경계] .home-risk-row h1,.app-shell .home-risk-card[data-level=주의] .home-risk-score strong,.app-shell .home-risk-card[data-level=경계] .home-risk-score strong{color:var(--risk-watch-ink)}
+.app-shell .home-risk-card.risk-elevated[data-level=경계] .home-action-advice{background:#fff0b8}
+.app-shell .home-risk-card.risk-elevated[data-level=위험]{background:var(--risk-danger-bg);border-color:var(--risk-danger-line);border-top-color:var(--risk-danger)}
+.app-shell .home-risk-card[data-level=위험] .home-risk-row h1,.app-shell .home-risk-card[data-level=위험] .home-risk-score strong{color:var(--risk-danger-ink)}
+.app-shell .home-risk-card[data-level='판단 보류']{background:var(--risk-pending-bg);border-color:var(--risk-pending-line);border-top-color:var(--risk-pending)}
+.app-shell .home-risk-card[data-level='판단 보류'] .home-risk-row h1{color:var(--risk-pending-ink)}
+/* ---- 어르신 홈 상태 카드 ---- */
+.app-shell .senior-status.level-낮음{background:var(--risk-safe-bg);border-color:var(--risk-safe-line)}
+.app-shell .senior-status.level-낮음 .senior-headline,.app-shell .senior-status.level-낮음 .senior-eyebrow{color:var(--risk-safe-ink)}
+.app-shell .senior-status.level-주의,.app-shell .senior-status.elevated.level-경계{background:var(--risk-watch-bg);border-color:var(--risk-watch)}
+.app-shell .senior-status.level-주의 .senior-headline,.app-shell .senior-status.level-경계 .senior-headline,.app-shell .senior-status.level-주의 .senior-eyebrow,.app-shell .senior-status.level-경계 .senior-eyebrow{color:var(--risk-watch-ink)}
+.app-shell .senior-status.elevated.level-경계 .senior-action-line{color:#5c4300}
+.app-shell .senior-status.elevated.level-위험{background:var(--risk-danger-bg);border-color:var(--risk-danger)}
+.app-shell .senior-status.level-위험 .senior-headline,.app-shell .senior-status.level-위험 .senior-eyebrow{color:var(--risk-danger-ink)}
+.app-shell .senior-status.level-pending{background:var(--risk-pending-bg);border-color:var(--risk-pending-line)}
+.app-shell .senior-status.level-pending .senior-headline{color:var(--risk-pending-ink)}
+/* ---- 홈 버튼: 대피시설(연한 민트), 지도(연한 파랑) ---- */
+.app-shell .home-facility-bar,.app-shell .senior-at-glance .home-facility-bar,.app-shell .home-release .home-facility-bar{background:#d7f0e3;color:#0f4d33;border-color:#8fcbaa;box-shadow:none}
+.app-shell .home-facility-bar small{color:#2a6b4c}
+.app-shell .home-map-action{background:#e4f0fb;color:#1f4f7a;border-color:#9ec3e6!important}
+/* ---- 관제 웹: 상황 요약 카드(진한 바탕) ---- */
+.desk-risk[data-level=낮음]{background:#17442f;border-color:#2b6a4b}
+.desk-risk[data-level=낮음] .desk-risk-value>strong,.desk-risk[data-level=낮음] .desk-risk-stage .desk-risk-value>strong{color:#9fe0bf}
+.desk-risk[data-level=주의],.desk-risk[data-level=경계]{background:#4d3d0e;border-color:#7d6420}
+.desk-risk[data-level=주의] .desk-risk-value>strong,.desk-risk[data-level=경계] .desk-risk-value>strong,.desk-risk[data-level=주의] .desk-risk-stage .desk-risk-value>strong,.desk-risk[data-level=경계] .desk-risk-stage .desk-risk-value>strong{color:#ffd866}
+.desk-risk[data-level=위험]{background:#4f1f1f;border-color:#8a3a3a}
+.desk-risk[data-level=위험] .desk-risk-value>strong,.desk-risk[data-level=위험] .desk-risk-stage .desk-risk-value>strong{color:#ffb3ad}
+/* 관제 우선 행(밝은 카드) */
+.dashboard-v3 .desk-priority-row .desk-risk[data-level=낮음]{background:var(--risk-safe-bg);border-top-color:var(--risk-safe)}.dashboard-v3 .desk-priority-row .desk-risk[data-level=낮음] .desk-risk-value strong{color:var(--risk-safe-ink)}
+.dashboard-v3 .desk-priority-row .desk-risk[data-level=주의],.dashboard-v3 .desk-priority-row .desk-risk[data-level=경계]{background:var(--risk-watch-bg);border-top-color:var(--risk-watch)}.dashboard-v3 .desk-priority-row .desk-risk[data-level=주의] .desk-risk-value strong,.dashboard-v3 .desk-priority-row .desk-risk[data-level=경계] .desk-risk-value strong{color:var(--risk-watch-ink)}
+.dashboard-v3 .desk-priority-row .desk-risk[data-level=위험]{background:var(--risk-danger-bg);border-top-color:var(--risk-danger)}.dashboard-v3 .desk-priority-row .desk-risk[data-level=위험] .desk-risk-value strong{color:var(--risk-danger-ink)}
+/* 전국 화면 우선 지역 카드 */
+.national-risk-card[data-level=낮음]{background:#1f5a3f;border-color:#2f7a55}.national-risk-card[data-level=낮음] em{color:#b9f0d2}
+.national-risk-card[data-level=주의],.national-risk-card[data-level=경계],.control-demo .national-risk-card[data-level=주의]{background:#6b5410;border-color:#947034}.national-risk-card[data-level=주의] em,.national-risk-card[data-level=경계] em{color:#ffe4aa}
+.national-risk-card[data-level=위험]{background:#5a1f24;border-color:#8a3a42}.national-risk-card[data-level=위험] em{color:#ffb3ad}
+.national-risk-card[data-level='판단 보류']{background:#2f4158;border-color:#3c506c}.national-risk-card[data-level='판단 보류'] em{color:#cfe0f0}
+/* ---- 위험 전환 진동·알림 안내 띠 ---- */
+.danger-alarm-bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(100% - 24px,400px);z-index:60;display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.5;box-shadow:0 6px 18px #10233e30}
+.danger-alarm-bar.optin{background:#eef3f9;border:1px solid #c9d8e8;color:#2d4860}
+.danger-alarm-bar.fired{background:var(--risk-danger);color:#fff;border:1px solid #8a1f1f;font-weight:700}
+.danger-alarm-bar.fired small{display:block;font-weight:400;opacity:.9}
+.danger-alarm-bar.optin small{display:block;font-size:12px;color:#52677d}
+.danger-alarm-bar>svg{flex-shrink:0}.danger-alarm-bar>div{flex:1;min-width:0}
+.danger-alarm-bar button{min-height:36px;padding:4px 12px;border-radius:9px;border:1px solid #1f4f7a;background:#1f4f7a;color:#fff;font-weight:700;font-size:13px;white-space:nowrap}
+.danger-alarm-bar button.quiet{background:transparent;color:inherit;border-color:currentColor;opacity:.85}
+.danger-alarm-bar.fired button{background:#fff;color:var(--risk-danger-ink);border-color:#fff}
+/* 더보기 · 위험 알림 설정 카드 */
+.danger-alarm-settings{background:#fff;border:1px solid #cedbe5;border-left:5px solid var(--risk-danger);border-radius:14px;padding:14px 16px;margin-bottom:12px;display:grid;gap:8px}
+.danger-alarm-settings-head{display:flex;gap:12px;align-items:center}.danger-alarm-settings-head svg{color:var(--risk-danger);flex-shrink:0}.danger-alarm-settings-head span{display:grid;gap:2px}.danger-alarm-settings-head strong{font-size:17px}.danger-alarm-settings-head small{font-size:12px;color:#5a6f82;line-height:1.5}
+.danger-alarm-settings p{margin:0;font-size:13px;color:#2d4860;line-height:1.5}
+.danger-alarm-settings-actions{display:flex;gap:8px;flex-wrap:wrap}
+.danger-alarm-settings-actions button{min-height:44px;padding:6px 16px;border-radius:10px;border:1px solid #1f4f7a;background:#1f4f7a;color:#fff;font-weight:700;font-size:14px}
+.danger-alarm-settings-actions button.quiet{background:#fff;color:#1f4f7a}
+.danger-alarm-settings>small{font-size:11px;color:#7a8da0}
+/* 11-30 제보 화면 맨 위 119 안내 */
+.report-119-lead{display:grid;gap:8px;margin:0 0 14px;padding:12px 14px;border:1.5px solid #e2b4b4;border-radius:12px;background:#fff5f5}
+.report-119-lead>strong{font-size:16px;color:#8a1f1f}
+.report-119-lead .emergency-119{margin:0}

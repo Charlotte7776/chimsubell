@@ -1,0 +1,68 @@
+/* 11-01 가족 피드백(아버지 개선안 1·2차): 신호등, 예보 픽토그램, 위치 동의 창, 어르신 3+2 칸, 큰 위험 글자 */
+/* 신호등: 켜질 때 3번 확실히 깜빡인 뒤 켜진 채로 둔다. 위험(빨강)만 계속 깜빡인다(움직임 줄이기 설정에서는 빨강도 3번). */
+.traffic-light{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:#1f2a36;box-shadow:inset 0 0 0 2px #0c141c;flex-shrink:0}
+.traffic-light .lamp{width:24px;height:24px;border-radius:50%;opacity:.2;display:inline-block}
+.traffic-light.size-lg{gap:9px;padding:9px 14px}.traffic-light.size-lg .lamp{width:34px;height:34px}
+.traffic-light .lamp-red{background:#e53935}.traffic-light .lamp-yellow{background:#fdd835}.traffic-light .lamp-green{background:#43a047}
+.traffic-light .lamp.on{opacity:1}
+.traffic-light .lamp-green.on{box-shadow:0 0 12px 4px #43a047aa;animation:lamp-blink .9s ease-in-out 3}
+.traffic-light .lamp-yellow.on{box-shadow:0 0 12px 4px #fdd835aa;animation:lamp-blink .7s ease-in-out 3}
+.traffic-light .lamp-red.on{box-shadow:0 0 16px 6px #e53935cc;animation:lamp-blink .5s ease-in-out 3}
+@media(prefers-reduced-motion:no-preference){.traffic-light .lamp-red.on{animation:lamp-blink .5s ease-in-out infinite}}
+@keyframes lamp-blink{0%,100%{opacity:1}50%{opacity:.1}}
+/* 일반 홈 위험 카드 */
+.app-shell .current-situation .current-situation-heading{display:flex;align-items:center;gap:12px;justify-content:flex-start!important;text-align:left;flex-direction:row!important}
+.app-shell .current-situation .current-situation-heading h2{margin:0;font-size:30px;line-height:1.1}
+.app-shell .current-situation .current-situation-heading .traffic-light{margin-left:0!important;margin-right:0!important}
+.current-flags-line{margin:4px 0 0;font-size:12px;color:#8a5a00}
+/* 관측·예보 시각은 오른쪽 정렬(2차 의견) */
+.app-shell .observation-summary-time{text-align:right}
+/* 1시간 예보 픽토그램(구름+시계) */
+.forecast-icon{position:relative;display:inline-flex;align-items:center;flex-shrink:0}
+.forecast-icon .forecast-icon-clock{position:absolute;right:-2px;bottom:-3px;background:#fff;border-radius:50%;padding:1px;box-sizing:content-box}
+/* 첫 실행 동의 창 */
+.location-consent .introduction-brand{display:flex;align-items:center;gap:12px;margin:0 0 6px}
+.location-consent .introduction-brand strong{display:block;font-size:24px;color:#1d3650}.location-consent .introduction-brand small{font-size:13px;color:#4a6378}
+.location-consent h2{font-size:22px}
+.consent-features{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:8px}
+.consent-features li{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:#1d3650;background:#f3f7fb;border-radius:12px;padding:10px 12px}
+.consent-question{font-size:20px;font-weight:800;line-height:1.35;color:#1d3650;margin:4px 0 4px}
+.consent-use{font-size:15px;color:#2d4860;margin:0 0 12px}
+.location-consent .introduction-primary span{display:grid;gap:1px;text-align:left}.location-consent .introduction-primary span small{font-size:12px;font-weight:500;opacity:.9}
+/* GPS 동의 창(현재 지역 확인): 긍정 먼저, 전송 안내는 맨 아래 */
+.location-consent-dialog h2{line-height:1.35}
+.location-consent-dialog .location-consent-actions{display:grid;gap:10px}
+.location-consent-dialog .location-consent-details{margin-top:14px}
+/* 어르신: 위험 글자를 일반 화면보다 크게 */
+.app-shell .senior-at-glance .senior-headline.senior-headline-signal{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:40px!important;line-height:1.15}
+.app-shell .senior-at-glance .senior-status .senior-action-line{font-size:22px}
+/* 어르신 3칸(관측) + 넓은 2줄(대피 시설·위험 제보) */
+.senior-tiles.senior-tiles-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.app-shell .senior-at-glance .senior-tile{display:grid;justify-items:center;align-content:center;gap:3px;min-height:118px;padding:10px 4px;border-radius:16px;border:2px solid #c3cfdb!important;background:#f1f4f8!important;color:#1d3650!important;text-align:center;box-shadow:none!important}
+.app-shell .senior-at-glance .senior-tile span{font-size:19px;font-weight:800;line-height:1.2;color:inherit!important}
+.app-shell .senior-at-glance .senior-tile b{font-size:24px;font-weight:900;color:inherit!important}.senior-tile b small{font-size:13px;margin-left:2px;font-weight:700}
+.app-shell .senior-at-glance .senior-tile svg{color:inherit!important}
+.app-shell .senior-at-glance .senior-tile .forecast-icon-clock{background:transparent!important}
+/* 관측 3칸 바탕 = 위험 단계 색 */
+.app-shell .senior-tiles-3[data-level=낮음] .senior-tile{background:#e9f7ee!important;border-color:#9fd1b7!important;color:#145c3d!important}
+.app-shell .senior-tiles-3[data-level=주의] .senior-tile,.app-shell .senior-tiles-3[data-level=경계] .senior-tile{background:#fff7d6!important;border-color:#ecd27a!important;color:#6b4c00!important}
+.app-shell .senior-tiles-3[data-level=위험] .senior-tile{background:#fdeeec!important;border-color:#f0a9a2!important;color:#a91d1d!important}
+/* 넓은 줄: 기존 색 디자인(대피시설 민트, 위험 제보 연분홍) */
+.app-shell .senior-at-glance .senior-wide{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-height:64px;padding:10px 18px;border-radius:16px;font-size:22px;font-weight:800;text-align:left}
+.app-shell .senior-at-glance .senior-wide span{flex:1}.app-shell .senior-at-glance .senior-wide b{font-size:20px}
+.app-shell .senior-at-glance .senior-wide-shelter{background:#d7f0e3!important;border:2px solid #8fcbaa!important;color:#0f4d33!important}
+.app-shell .senior-at-glance .senior-wide-report{background:#fff0eb!important;border:2px solid #e4b0a5!important;color:#9f3828!important}
+.senior-call-119{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;min-height:54px;border-radius:14px;background:var(--risk-danger,#c62828);color:#fff;font-size:20px;font-weight:800;text-decoration:none}
+@media(max-width:360px){.app-shell .senior-at-glance .senior-tile{min-height:104px}.app-shell .senior-at-glance .senior-tile span{font-size:17px}.app-shell .senior-at-glance .senior-tile b{font-size:20px}}
+.location-consent-dialog .location-consent-actions{grid-template-columns:1fr!important;display:grid!important}
+.location-consent-dialog .location-consent-actions>*{width:100%;min-height:52px}
+/* 11-12 안드로이드 앱(0.3.0+) 안: 앱이 상태 표시줄 여백을 이미 둔다 → 웹 safe-area 여백 제거(머리글 위 흰 공간 중복 방지). */
+html.in-app .citizen-header,html.in-app .app-shell .citizen-header{padding-top:4px}
+/* 11-12 대피시설 개방·혼잡 표시(재난문자 안내·관제 입력) */
+.facility-live-status{display:flex;flex-direction:column;gap:2px;margin:6px 0;padding:8px 10px;border-radius:10px;border:1px solid #9cc9a8;background:#eef8f0;color:#14532d}
+.facility-live-status strong{font-size:17px}.facility-live-status small{font-size:12px;color:#4b5563}
+.facility-live-status[data-tone=busy]{border-color:#e7b65a;background:#fff7e6;color:#8a5300}
+.facility-live-status[data-tone=full],.facility-live-status[data-tone=closed]{border-color:#e3a19a;background:#fdeeee;color:#9b1c1c}
+.facility-live-status[data-tone=unknown]{border-color:#cbd5e1;background:#f8fafc;color:#334155}
+.facility-phone-call>span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}.facility-phone-call small{font-size:12px;font-weight:600;opacity:.85}
+.app-shell .senior-call.facility-office-call{background:#fff;color:#1f4f7a;border:1px solid #9db7cf}

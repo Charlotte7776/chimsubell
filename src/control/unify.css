@@ -1,0 +1,93 @@
+/* 11-01 관제 화면 통일: 실데이터·시연 같은 틀, 메뉴 하나(상단), 카드 크기·모서리·제목 크기 통일, 전국 강수 점 */
+.dashboard-national .desk-body,.dashboard-national[data-drawer=closed] .desk-body{margin-left:0}
+.control-live .desk-sidebar,.control-demo .control-drawer,.control-demo .desk-drawer-toggle{display:none!important}
+.control-demo .desk-topbar{display:flex;align-items:center;gap:14px;padding:10px 24px;min-height:60px}
+.control-brand{display:flex;align-items:center;gap:8px;color:#1d3650;text-decoration:none}.control-brand strong{font-size:19px}.control-brand span{font-size:12px;color:#6a8193}.control-brand b{font-size:13px;color:#2d4860}
+.control-demo .control-mode-switch{margin-left:auto}
+.control-app-link{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:6px 12px;border:1px solid #c6d4e1;border-radius:9px;background:#fff;color:#2d4860;font-size:13px;font-weight:700;text-decoration:none}
+.control-quick-nav{display:flex;flex-wrap:wrap;gap:6px}
+.control-quick-link{display:inline-flex;align-items:center;gap:7px;min-height:43px;padding:5px 9px;border:1px solid transparent;border-radius:10px;font-size:13px;font-weight:700;color:#395e74;text-decoration:none;--section-color:#9a4b12;--section-bg:#fff0e6}
+.control-quick-link>svg{color:var(--section-color);background:var(--section-bg);box-sizing:content-box;padding:6px;border-radius:8px}.control-quick-link:hover{background:var(--section-bg)}
+.control-quick-link .desk-badge{margin-left:2px}
+.control-region-bar{flex-wrap:wrap}.control-region-bar .desk-national-region,.control-region-bar .national-region-bar{flex:1 1 360px}
+.control-region-time{margin-left:auto;font-size:11px;color:#7a8da0}
+.control-live-map{height:360px;position:relative}.control-live-map>*{height:100%}
+.control-region-grid>.desk-card>header,.control-action-panel>header,.region-detail-card>header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid #e6edf3}
+.control-region-grid h2,.region-detail-card h2,.control-action-panel h2,.national-live-card h3,.incident-detail h3:not(.incident-title-box h3),.incident-journal h3,.incident-report h3{font-size:17px;margin:0;color:#1d3650}
+.control-action-panel .desk-alerts{margin:12px 14px;border-radius:12px}
+/* 지역 상황판 아래 줄 */
+.region-detail-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.region-detail-card h2{display:flex;align-items:center;gap:8px}.region-detail-card h2 b{font-size:12px;padding:2px 8px;border-radius:8px;background:#eef2f7;color:#3b5368}
+.region-detail-card header small{font-size:11px;color:#7a8da0}
+.region-detail-card ul{list-style:none;margin:0;padding:8px 12px;display:grid;gap:6px}
+.region-detail-card li button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border:1px solid #e1e8ef;border-radius:10px;background:#fff;color:#2d4860;font-size:13.5px}
+.region-detail-card li button:hover{background:#f6f9fc}.region-detail-card li strong{flex:1}
+.region-detail-tag{font-size:11px;font-weight:800;padding:2px 8px;border-radius:7px;background:#fdeeec;color:#a91d1d;white-space:nowrap}.region-detail-tag.facility{background:#d7f0e3;color:#0f4d33}
+.region-detail-empty{margin:12px;padding:12px;font-size:12.5px;color:#6a8193;background:#f3f6fa;border-radius:10px}
+.region-detail-more{display:flex;align-items:center;gap:6px;margin:4px 14px 14px auto;font-size:13px;font-weight:700;color:#1f4f7a}
+/* 카드 통일 */
+.control-main .desk-card,.control-main .national-live-card,.control-main .national-map-card,.control-main .incident-list,.control-main .incident-detail,.control-main .incident-journal,.control-main .incident-report,.control-main .feed-watch-bar,.control-main .control-region-bar,.control-metrics>article,.control-risk-hero{border-radius:14px!important;border-color:#dbe5ed!important;box-shadow:none!important}
+.control-main .national-live-grid,.control-main .control-region-grid,.control-main .region-detail-row{gap:18px}
+.control-main>*+*{margin-top:0}
+.control-footer{margin-top:28px;padding:14px 0;border-top:1px solid #e1e8ef;display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;font-size:12px;color:#6a8193}.control-footer strong{color:#2d4860}
+/* 전국 강수 점 */
+.national-rain-dot{width:12px;height:12px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 0 0 1px #00000022;padding:0;cursor:pointer}
+.national-rain-dot.band-dry{background:#c9d6e2;width:9px;height:9px}
+.national-rain-dot.band-light{background:#8ec5f2}
+.national-rain-dot.band-moderate{background:#2f7fd1}
+.national-rain-dot.band-strong{background:#e09a1a;width:14px;height:14px}
+.national-rain-dot.band-severe{background:#c62828;width:16px;height:16px}
+.national-rain-dot:hover{transform:scale(1.4)}
+.national-rain-scale i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.national-rain-scale i.band-dry{background:#c9d6e2}.national-rain-scale i.band-light{background:#8ec5f2}.national-rain-scale i.band-moderate{background:#2f7fd1}.national-rain-scale i.band-strong{background:#e09a1a}.national-rain-scale i.band-severe{background:#c62828}
+@media(max-width:1100px){.region-detail-row{grid-template-columns:1fr}.control-demo .desk-topbar{flex-wrap:wrap}}
+/* 위험 단계별 상단 카드 색(낮음 녹·주의/경계 노·위험 빨·판단 보류 회) */
+.control-risk-hero[data-level=낮음]{background:#17442f!important;border-color:#2b6a4b!important}.control-risk-hero[data-level=낮음] strong{color:#9fe0bf!important}
+.control-risk-hero[data-level=주의],.control-risk-hero[data-level=경계]{background:#5a4610!important;border-color:#8a6d1f!important}.control-risk-hero[data-level=주의] strong,.control-risk-hero[data-level=경계] strong{color:#ffd866!important}
+.control-risk-hero[data-level=위험]{background:#5a1f24!important;border-color:#8a3a42!important}.control-risk-hero[data-level=위험] strong{color:#ffb3ad!important}
+.control-risk-hero[data-level='판단 보류']{background:#2f4158!important;border-color:#3c506c!important}.control-risk-hero[data-level='판단 보류'] strong{color:#cfe0f0!important}/* 지도 카드가 오른쪽 패널 높이만큼 늘어나도 빈 칸 없이 지도가 채우도록 */
+.control-region-grid>.desk-card:first-child{display:flex;flex-direction:column}
+.control-region-grid>.desk-card:first-child>.control-live-map,.control-region-grid>.desk-card:first-child>.control-map{flex:1 1 auto;min-height:360px;height:auto}
+.control-live-map>*{height:100%;min-height:360px}/* 지금 할 일 */
+.now-todo ul{list-style:none;margin:0;padding:10px 12px;display:grid;gap:8px}
+.now-todo li button{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:10px;width:100%;text-align:left;padding:11px 12px;border:1px solid #e1e8ef;border-left:5px solid #9fb4c6;border-radius:10px;background:#fff;color:#2d4860}
+.now-todo li button:hover:not(:disabled){background:#f6f9fc}
+.now-todo li button span{display:grid;gap:2px;min-width:0}.now-todo li strong{font-size:14px}.now-todo li small{font-size:11.5px;color:#6a8193;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now-todo li b{font-size:20px;font-weight:800;white-space:nowrap}
+.now-todo li button[data-tone=urgent]{border-left-color:var(--risk-danger,#c62828);background:#fff5f4}.now-todo li button[data-tone=urgent] b{color:var(--risk-danger-ink,#a91d1d)}
+.now-todo li button[data-tone=warn]{border-left-color:#d9a400;background:#fffbea}.now-todo li button[data-tone=warn] b{color:#7a5600}
+.now-todo li button[data-tone=ok]{border-left-color:#1f7a52}.now-todo li button[data-tone=ok] b{color:#145c3d}
+.now-todo li button[data-tone=info]{border-left-color:#1f4f7a}
+.now-todo li button svg:first-child{color:#3c5a73}
+.now-todo-alert{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:2px 14px 10px;padding:8px 10px;border-radius:9px;background:#f3f6fa;font-size:12px;color:#4a6378}
+.now-todo-alert.on{background:#e9f7ee;color:#145c3d}
+.now-todo-alert button{margin-left:auto;min-height:32px;padding:4px 12px;border-radius:8px;border:1px solid #1f4f7a;background:#1f4f7a;color:#fff;font-weight:700;font-size:12px}
+.now-todo .control-exercise-alert{margin:10px 14px 14px}
+/* 제보·사건 알림 토스트 */
+.operator-toast{position:fixed;top:72px;right:20px;z-index:80;display:flex;align-items:center;gap:10px;max-width:min(520px,calc(100% - 40px));padding:12px 14px;border-radius:12px;background:var(--risk-danger,#c62828);color:#fff;box-shadow:0 10px 26px #4a101030;animation:operator-toast-in .25s ease-out}
+.operator-toast strong{flex:1;font-size:14px}
+.operator-toast button{min-height:34px;padding:4px 12px;border-radius:8px;border:1px solid #fff;background:#fff;color:#a91d1d;font-weight:800;font-size:12.5px}
+.operator-toast button.quiet{background:transparent;color:#fff;border-color:#ffffff88;padding:4px 10px}
+@keyframes operator-toast-in{from{transform:translateY(-8px);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.operator-toast{animation:none}}
+/* 노트북 폭: 제목과 메뉴를 두 줄로, 메뉴는 한 줄 유지(넘치면 가로 스크롤) */
+@media(max-width:1500px){
+ .control-heading{flex-wrap:wrap;align-items:flex-end;gap:10px}
+ .control-heading>div:first-child{flex:1 1 100%}
+ .control-quick-nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;max-width:100%}
+ .control-quick-nav button,.control-quick-link{flex:0 0 auto;min-height:38px;font-size:12.5px;padding:4px 8px}
+ .control-quick-nav button>svg,.control-quick-link>svg{padding:4px}
+ .control-region-bar{gap:10px}.control-region-bar select{min-width:120px}
+ .control-metrics{grid-template-columns:1.3fr 1fr 1fr 1fr}
+ .control-region-grid{grid-template-columns:minmax(0,1fr) 340px}
+}
+@media(max-width:1200px){.control-region-grid{grid-template-columns:1fr}.control-metrics{grid-template-columns:1fr 1fr}}
+/* 11-12 대피시설 개방·혼잡 입력 */
+.shelter-status-panel{margin-bottom:16px}.shelter-status-panel>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 14px;padding:14px 16px 6px}.shelter-status-panel>header h2{display:flex;align-items:center;gap:6px;font-size:17px;margin:0}.shelter-status-panel>header small{color:#5b6b7b}
+.shelter-status-panel ul{list-style:none;margin:0;padding:4px 16px 12px}.shelter-status-panel li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px solid #e5eaf0}
+.shelter-status-panel li>div:first-child{display:flex;flex-direction:column;min-width:200px}.shelter-status-panel li small{color:#5b6b7b;font-size:12.5px}
+.shelter-status-actions{display:flex;gap:6px}.shelter-status-actions button{display:flex;align-items:center;gap:4px;min-height:34px;padding:0 13px;border-radius:8px;border:1px solid #c9d4df;background:#fff;font-weight:700;color:#1f2d3a}
+.shelter-status-actions button[aria-pressed=true][data-tone=open]{background:#1f7a46;border-color:#1f7a46;color:#fff}.shelter-status-actions button[aria-pressed=true][data-tone=busy]{background:#c27a00;border-color:#c27a00;color:#fff}
+.shelter-status-actions button[aria-pressed=true][data-tone=full],.shelter-status-actions button[aria-pressed=true][data-tone=closed]{background:#b42318;border-color:#b42318;color:#fff}
+.shelter-status-token{display:flex;align-items:center;gap:8px;padding:8px 16px 14px}.shelter-status-token input{flex:1;min-height:36px;padding:0 10px;border:1px solid #c9d4df;border-radius:8px}.shelter-status-token button{min-height:36px;padding:0 14px;border-radius:8px;background:#1f4f7a;color:#fff;font-weight:700}
+.shelter-status-message{margin:0;padding:0 16px 12px;color:#1f4f7a;font-weight:700}.shelter-status-empty{color:#5b6b7b}

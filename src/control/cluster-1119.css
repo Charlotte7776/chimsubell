@@ -1,0 +1,28 @@
+/* 11-19 관제 묶음 분석 */
+.cluster-panel{margin-top:12px;margin-bottom:16px}
+.cluster-panel header{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;justify-content:space-between}
+.cluster-panel header h2{display:flex;align-items:center;gap:6px;font-size:17px;font-weight:800}
+.cluster-panel header small{color:#52677d;font-size:12px}
+.cluster-panel ol{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.cluster-panel li{border:1px solid #d7c6e6;border-left:5px solid #8e44ad;border-radius:12px;padding:9px 11px;background:#fbf8fd}
+.cluster-head{display:flex;gap:8px;align-items:flex-start}
+.cluster-head b{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#8e44ad;color:#fff;font-size:12px}
+.cluster-head strong{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.cluster-meta{margin:4px 0 0 30px;font-size:12px;color:#4f6274;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cluster-ai{display:inline-flex;align-items:center;gap:3px;background:#efe4f7;color:#5b2a7a;border-radius:999px;padding:1px 7px;font-weight:700}
+.cluster-rule{background:#eef2f6;color:#334155;border-radius:999px;padding:1px 7px;font-weight:700}
+.cluster-actions{margin:6px 0 0 30px;display:flex;gap:6px;flex-wrap:wrap}
+.cluster-actions button{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:4px 12px;border-radius:10px;border:1px solid #8e44ad;background:#8e44ad;color:#fff;font-weight:700;font-size:13px}
+.cluster-actions button.quiet{background:#fff;color:#5b2a7a}
+.cluster-actions button:focus-visible{outline:3px solid #2159a8;outline-offset:2px}
+.cluster-done{margin:0;font-size:13px;font-weight:700;color:#3d2a4d}
+/* 11-21 등록 뒤 상태 상자: 카드 안쪽 여백을 맞추고, 시민 지도 표시 중이면 진한 보라 */
+.cluster-panel{padding-bottom:12px}
+.cluster-panel>ol,.cluster-panel>.cluster-done-box,.cluster-panel>.cluster-empty,.cluster-panel>.cluster-note{margin-left:14px;margin-right:14px}
+.cluster-done-box{margin-top:8px;border:1px solid #d9dee5;border-radius:12px;padding:9px 11px;background:#f7f9fb}
+.cluster-done-box.published{border-color:#5b1d76;border-left:5px solid #5b1d76;background:#f6eefb}
+.cluster-done-box .cluster-actions{margin-left:0}
+.cluster-empty{margin:8px 0 0;font-size:13px;color:#4f6274}
+.cluster-note{display:block;margin-top:6px;font-size:11px;color:#52677d}
+.control-map-pin.cluster{background:#8e44ad;color:#fff;border-color:#6c2f86}
+.control-map-pin.cluster.confirmed{background:#5b1d76}

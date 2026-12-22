@@ -1,0 +1,20 @@
+/* 11-23 CCTV 자동 순찰 */
+.cctv-patrol{margin:12px 0;border-left:4px solid #0f766e}
+.cctv-patrol[data-alert="true"]{border-left-color:#dc2626}
+.cctv-patrol header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cctv-patrol header h2{display:flex;align-items:center;gap:6px;margin:0;font-size:17px}
+.cctv-patrol header h2 svg{color:#0f766e}
+.patrol-mode{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#f1f5f9;color:#475569}
+.patrol-mode.on{background:#ccfbf1;color:#115e59}
+.cctv-patrol header button{margin-left:auto;display:inline-flex;align-items:center;gap:5px;border:1px solid #99d5cf;background:#fff;border-radius:7px;padding:5px 10px;font-size:13px;cursor:pointer}
+.patrol-lead{margin:8px 0;font-weight:700;word-break:keep-all}
+.cctv-patrol ul{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:6px}
+.cctv-patrol li{display:grid;grid-template-columns:minmax(120px,1fr) auto;gap:2px 10px;padding:7px 9px;border:1px solid #e2e8f0;border-radius:8px;font-size:14px}
+.cctv-patrol li small{color:#64748b;font-size:12px}
+.cctv-patrol li .patrol-result{grid-column:1/-1;font-size:13px;color:#334155;word-break:keep-all}
+.cctv-patrol li[data-alert="true"]{border-color:#fca5a5;background:#fef2f2}
+.cctv-patrol>small{color:#64748b;font-size:12px}
+/* 11-24 사용자 지적: 카드 안 글이 왼쪽 끝에서 잘렸다 → 머리글과 같은 안쪽 여백 */
+.cctv-patrol>p,.cctv-patrol>small,.cctv-patrol>ul,.cctv-patrol>details{margin-left:18px;margin-right:18px;display:block}
+.cctv-patrol>small{padding-bottom:14px}
+.patrol-empty{line-height:1.5;word-break:keep-all}

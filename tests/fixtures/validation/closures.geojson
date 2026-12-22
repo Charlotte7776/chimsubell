@@ -1,0 +1,28 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            128.614,
+            34.888
+          ],
+          [
+            128.614,
+            34.889
+          ]
+        ]
+      },
+      "properties": {
+        "id": "closure-west",
+        "areaId": "roads",
+        "startAt": "2026-08-17T10:20:00+09:00",
+        "endAt": "2026-08-17T11:00:00+09:00",
+        "availableAt": "2026-08-17T10:20:00+09:00"
+      }
+    }
+  ]
+}

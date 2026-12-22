@@ -1,0 +1,9 @@
+.map-data-notice{position:absolute;top:8px;left:8px;right:60px;max-width:510px;z-index:8;padding:9px 12px;border:1px solid #b38c44;border-radius:9px;background:#fff8e8;color:#61420b;font-size:13px;line-height:1.5;pointer-events:none;overflow-wrap:anywhere}
+.map-data-notice strong{display:block;font-size:inherit}.map-data-notice p{margin:4px 0 0}
+.map-panel .map-demo-label{display:none}
+.hazard-screen-map .map-data-notice{top:168px;right:12px}
+.senior-view .map-data-notice{font-size:18px;line-height:1.5}
+.route-map .map-data-notice{font-size:13px}
+.senior-view .route-map{height:310px}.senior-view .route-map .map-data-notice{font-size:18px}
+.map-empty{color:#4c6676}.map-empty strong{font-size:15px}
+@media(max-height:650px){.hazard-screen-map .map-data-notice{top:160px;font-size:13px}.hazard-v2 .hazard-bottom-sheet{max-height:32dvh}}

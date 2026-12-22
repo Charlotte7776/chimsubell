@@ -1,0 +1,37 @@
+/* 11-24 관제 공통 상단 바(실데이터·가상·시민 제보·과거 사건 같은 모양) */
+.ct-bar{--ct-ink:#14263D;background:var(--ct-ink);color:#fff;min-height:58px;padding:0 24px;display:flex;align-items:center;gap:18px;position:sticky;top:0;z-index:40;box-sizing:border-box;width:100%;font-family:inherit}
+.ct-brand{display:flex;align-items:center;gap:9px;color:#fff;text-decoration:none;flex:none}
+.ct-brand .chimsubell-brand-mark{width:34px;height:34px;background:#fff;border-radius:9px;padding:2px}
+.ct-brand strong{color:#fff;font-size:21px;font-weight:800;letter-spacing:-.5px}
+.ct-brand span{color:#9fb3c8;font-size:12.5px;font-weight:600}
+.ct-nav{display:flex;align-items:stretch;gap:2px;flex:1;min-width:0}
+.ct-nav>button,.ct-more>summary{position:relative;display:flex;align-items:center;gap:6px;border:0;background:none;color:#CBD5E1;padding:19px 10px;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer;font-family:inherit;list-style:none}
+.ct-more>summary::-webkit-details-marker{display:none}
+.ct-nav>button:hover,.ct-more>summary:hover{background:#223C58;color:#fff}
+.ct-nav [aria-current=page]{color:#fff;font-weight:750}
+.ct-nav>button[aria-current=page]:after,.ct-more>summary[aria-current=page]:after{content:"";position:absolute;left:10px;right:10px;bottom:0;height:3px;border-radius:3px;background:#A6C8FF}
+.ct-nav svg{width:15px;height:15px;opacity:.85;flex:none}
+.ct-badge{font-style:normal;background:#F59E0B;color:#14263D;border-radius:999px;font-size:11px;font-weight:800;padding:1px 6px}
+.ct-more{position:relative}
+.ct-more-menu{position:absolute;top:100%;left:0;min-width:200px;background:#fff;border:1px solid #cfdbe6;border-radius:12px;box-shadow:0 12px 28px #0b1b2e40;padding:6px;display:grid;gap:2px;z-index:60}
+.ct-more-menu button{display:flex;align-items:center;gap:9px;border:0;background:none;padding:11px 12px;border-radius:8px;font-size:14px;font-weight:650;color:#1d3650;text-align:left;cursor:pointer;font-family:inherit}
+.ct-more-menu button:hover{background:#eef4fa}
+.ct-more-menu button[aria-current=page]{background:#e3edf8;color:#0f3f74;font-weight:800}
+.ct-mode{display:flex;align-items:center;gap:7px;background:#243C57;border:1px solid #52647B;border-radius:9px;color:#fff;padding:4px 6px 4px 10px;flex:none}
+.ct-mode>span{color:#CBD5E1;font-size:13px;font-weight:600}
+.ct-mode svg{color:#CBD5E1}
+.ct-mode select{background:#14263D;color:#fff;border:1px solid #52647B;border-radius:7px;font-size:13px;padding:5px 8px;font-family:inherit}
+.ct-app{flex:none;color:#fff;border:1px solid #52647B;border-radius:8px;padding:7px 11px;font-size:13px;font-weight:650;display:flex;align-items:center;gap:6px;text-decoration:none}
+.ct-app:hover{background:#243C57}
+@media(max-width:1200px){.ct-brand span{display:none}.ct-nav>button,.ct-more>summary{padding-inline:7px;font-size:13px}}
+@media(max-width:900px){.ct-bar{flex-wrap:wrap;padding:8px 12px 0;gap:8px}.ct-nav{order:3;flex-basis:100%;overflow-x:auto;scrollbar-width:none}.ct-nav>button,.ct-more>summary{padding-block:12px}.ct-mode>span{display:none}.ct-more-menu{position:fixed;top:auto;left:12px;right:12px}}
+@media print{.ct-bar{display:none!important}}
+
+/* 관제 화면의 전역 select·버튼 스타일이 덮어써서 모드 선택이 흰색·더보기가 아래로 처졌다 → 상단 바 안에서는 고정 */
+.ct-bar .ct-nav>button,.ct-bar .ct-more>summary{height:58px!important;min-height:0!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box!important;margin:0!important;line-height:1!important}
+.ct-bar .ct-more{display:flex!important;align-items:stretch!important;margin:0!important}
+.ct-bar .ct-mode{height:40px!important;box-sizing:border-box!important;padding:3px 5px 3px 10px!important;margin:0!important}
+.ct-bar .ct-mode select{background:#14263D!important;color:#fff!important;border:1px solid #52647B!important;box-shadow:none!important;height:32px!important;min-height:0!important;padding:3px 26px 3px 8px!important;font-size:13px!important;font-weight:650!important;max-width:220px}
+.ct-bar .ct-mode select option{color:#14263D;background:#fff}
+@media(max-width:900px){.ct-bar .ct-nav>button,.ct-bar .ct-more>summary{height:46px!important}}
+.ct-bar .ct-mode select{-webkit-appearance:none!important;appearance:none!important;background:#14263D url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23CBD5E1' stroke-width='3'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 8px center!important;color-scheme:dark}

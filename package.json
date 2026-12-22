@@ -1,0 +1,59 @@
+{
+  "name": "react-example",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx server.ts",
+    "build": "vite build && esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=server.mjs",
+    "start:production": "node server.mjs --production",
+    "start": "tsx server.ts --production",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit",
+    "test": "npm run build && tsx --test tests/*.test.ts",
+    "prepare:replay": "tsx scripts/build-replay-data.ts",
+    "test:replay": "tsx --test tests/replay.test.ts",
+    "validate:data": "tsx scripts/validate-data.ts",
+    "prepare:validation": "tsx scripts/prepare-validation.ts",
+    "audit:data": "tsx scripts/audit-data.ts",
+    "check:deploy": "tsx scripts/check-deploy.ts",
+    "test:regression": "tsx scripts/run-regression.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.8.0",
+    "@google/genai": "^2.4.0",
+    "@tailwindcss/vite": "^4.1.14",
+    "@turf/boolean-intersects": "^7.4.0",
+    "@turf/boolean-valid": "^7.4.0",
+    "@turf/kinks": "^7.4.0",
+    "@vitejs/plugin-react": "^5.0.4",
+    "csv-parse": "^7.0.2",
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2",
+    "fast-xml-parser": "^5.11.1",
+    "lucide-react": "^0.546.0",
+    "motion": "^12.23.24",
+    "proj4": "^2.22.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "shapefile": "^0.6.6",
+    "vite": "^6.2.3"
+  },
+  "overrides": {
+    "qs": "^6.16.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@types/shapefile": "^0.6.4",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.1.14",
+    "tsx": "^4.21.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.3"
+  }
+}

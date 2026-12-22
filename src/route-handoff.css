@@ -1,0 +1,31 @@
+/* Facility -> checked route -> map -> optional dedicated navigator. */
+.route-steps{display:flex;list-style:none;gap:8px;padding:0;margin:0 0 16px;color:#52677d}
+.route-steps li{display:flex;flex:1;align-items:center;justify-content:center;gap:6px;min-width:0;font-size:13px;line-height:1.5;font-weight:650;padding:10px 3px;border-bottom:3px solid #dae4ee}
+.route-steps li span{display:grid;place-items:center;border-radius:50%;width:22px;height:22px;flex:none;background:#eaf0f7;font-size:12px}
+.route-steps li.current{color:#125ba9;border-color:#1d6fd1}.route-steps li.current span{background:#1d6fd1;color:#fff}
+.route-steps li.done{color:#326b64;border-color:#91bdb5}
+.app-shell .senior-go-route{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;width:100%;font-size:22px;font-weight:750;border-radius:14px;margin-top:14px}
+.senior-route-caption{display:block;font-size:16px!important;color:#52677d;line-height:1.6;margin-top:8px}
+.route-mode-note{display:flex;align-items:center;gap:10px;background:#eef5ff;color:#243b53;border-radius:12px;padding:12px;font-size:17px;line-height:1.6;margin-bottom:14px}.route-mode-note svg{flex:none}
+.app-shell .route-sheet{margin-top:0}.route-change-facility{width:100%;margin-top:14px}
+.navigation-screen>.route-steps{padding:8px 16px 0;margin-bottom:0;flex-shrink:0}
+.navigation-destination{padding:14px 18px;background:#fff;flex-shrink:0}.navigation-destination h2{font-size:22px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}.navigation-destination p{font-size:14px;line-height:1.6;color:#705013;margin-top:5px}
+.navigation-screen>.route-demo-badge,.navigation-screen>.inline-warning{margin:8px 16px;flex-shrink:0}
+.app-shell .navigation-map{height:260px;min-height:260px}.app-shell .navigation-details{padding:16px;display:flex;flex-direction:column;gap:12px}
+.app-shell .navigation-details p{color:#435b73;display:block;margin:0;font-size:15px;line-height:1.65}.app-shell .navigation-details .fold-card>p{padding-top:4px}
+.app-shell .navigation-details button{margin-top:0;min-height:52px}.app-shell .navigation-details>.eyebrow{font-size:13px}
+.external-navigation{padding:16px 0;border-block:1px solid #d4dfea;display:grid;gap:9px}.external-navigation>p{text-align:center}
+.navigation-handoff-dialog{box-sizing:border-box;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 32px);margin:auto;border:1px solid #b9cfe2;border-radius:22px;padding:22px;background:#fff;color:#243b53;overflow-y:auto;overscroll-behavior:contain;box-shadow:0 18px 80px #102e5540}
+.navigation-handoff-dialog[open]{display:flex;flex-direction:column;gap:14px}.navigation-handoff-dialog::backdrop{background:#132c45a6}
+.navigation-handoff-dialog h2{font-size:24px;line-height:1.4;font-weight:800;margin:0}.navigation-handoff-dialog .handoff-destination{font-size:19px;font-weight:700}
+.navigation-handoff-dialog .handoff-warning{padding:14px;border:1px solid #e0be83;background:#fff8eb;border-radius:12px;color:#6b4910;line-height:1.7}.handoff-warning strong{font-weight:800}
+.handoff-ack{display:flex;align-items:flex-start;gap:12px;padding:12px;border:1px solid #b7cbde;border-radius:12px;background:#f3f7fc;font-size:16px;line-height:1.65;cursor:pointer}.handoff-ack input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:#1d6fd1}
+.navigation-handoff-dialog .primary-button,.navigation-handoff-dialog .secondary-button{width:100%;min-height:54px;flex-shrink:0;text-align:center;white-space:normal;line-height:1.5;padding:12px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;text-decoration:none;font-size:17px}
+.navigation-handoff-dialog small{font-size:14px;line-height:1.65;color:#52677d}.navigation-handoff-dialog :focus-visible{outline:3px solid #1d6fd1;outline-offset:3px}
+.app-shell.senior-view .route-steps li{font-size:15px}.app-shell.senior-view .route-steps li span{width:25px;height:25px;font-size:14px}
+.app-shell.senior-view .route-screen .mobile-heading{padding-block:12px}.app-shell.senior-view .route-compact .route-metrics>span,.app-shell.senior-view .route-compact .route-metrics small{font-size:18px}
+.route-endpoint-pin{display:block;background:#fff;color:#12584f;border:2px solid #147d72;border-radius:9px;padding:5px 9px;font-size:16px;font-weight:800;box-shadow:0 2px 6px #19354b25;white-space:nowrap}
+.app-shell.senior-view .route-compact .primary-button,.app-shell.senior-view .route-compact .secondary-button,.app-shell.senior-view .navigation-details button{min-height:60px;font-size:20px;line-height:1.5}
+.app-shell.senior-view .route-compact .route-destination{font-size:25px}.app-shell.senior-view .route-compact .route-verdict strong{font-size:23px}.app-shell.senior-view .route-compact .route-verdict p{font-size:18px}.app-shell.senior-view .route-compact .route-facility-note{font-size:16px}.app-shell.senior-view .route-compact .route-checked-time{font-size:15px}
+.app-shell.senior-view .navigation-details p,.app-shell.senior-view .navigation-destination p{font-size:17px}.app-shell.senior-view .navigation-destination h2{font-size:26px}.app-shell.senior-view .navigation-handoff-dialog p,.app-shell.senior-view .handoff-ack{font-size:18px}.app-shell.senior-view .navigation-handoff-dialog small{font-size:16px}
+@media(max-width:360px){.navigation-handoff-dialog{padding:16px}.route-steps{gap:4px}.route-steps li{gap:4px}.app-shell.senior-view .route-steps li{font-size:13px}}

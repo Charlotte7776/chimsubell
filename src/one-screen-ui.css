@@ -1,0 +1,144 @@
+/* First-view actions stay visible. Expanded evidence and enlarged type may scroll. */
+.app-shell .observation-at-glance{gap:8px}
+.observation-summary{display:grid;gap:5px}
+.observation-line{display:grid;grid-template-columns:104px 82px minmax(0,1fr);align-items:center;gap:6px;min-height:44px;padding:7px 9px;border:1px solid var(--metric-edge);border-left:4px solid var(--metric-edge);background:var(--metric-bg);color:var(--metric-ink);border-radius:10px}
+.observation-line .observation-name{font-size:15px;line-height:1.3;display:flex;align-items:center;gap:5px;color:#243b53;font-weight:700}
+.observation-line>strong{font-size:24px;line-height:1.2;font-weight:850;white-space:nowrap}.observation-line strong small{font-size:12px;margin-left:3px}
+.observation-band{font-size:13px;font-weight:750;line-height:1.35}
+.observation-line>.observation-forecast-value{font-size:22px;white-space:normal;overflow-wrap:anywhere;line-height:1.25}.observation-line>.observation-forecast-value.is-range{font-size:16px}
+.observation-summary-time{font-size:12px;line-height:1.4;color:#526174;margin:2px 0 0}
+.app-shell .observation-original>summary{min-height:44px;padding:9px 12px;font-size:14px}
+.app-shell .home-tabbed[data-home-tab=observations] .home-topbar{padding:8px 14px;gap:4px}
+.app-shell .home-tabbed[data-home-tab=observations] .home-content{padding:8px 14px;gap:8px}
+.app-shell .home-tabbed[data-home-tab=observations] .current-situation{padding:10px 12px;gap:4px}
+.app-shell .home-tabbed[data-home-tab=observations] .current-situation h2{font-size:22px}
+.app-shell .home-tabbed[data-home-tab=observations] .current-action{font-size:15px;line-height:1.4}
+.app-shell .home-tabbed[data-home-tab=observations] .current-situation .current-scope{font-size:12px}
+.app-shell .home-tabbed[data-home-tab=observations] .content-tablist>[role=tab]{min-height:44px;padding:8px;font-size:15px}
+.app-shell .home-tabbed[data-home-tab=observations] .official-alert-compact>summary{padding:8px 10px;min-height:40px;font-size:13px}
+
+.app-shell.senior-view .citizen-brand-row{min-height:54px;padding-block:5px}
+.app-shell.senior-view .primary-navigation button{min-height:64px;padding:5px}.app-shell.senior-view .primary-navigation button svg{height:29px;width:29px}.app-shell.senior-view .primary-navigation button span{font-size:18px}
+.app-shell .senior-at-glance{padding-bottom:8px!important}
+.app-shell .senior-at-glance .senior-home-header{padding:8px 12px 0}
+.app-shell .senior-at-glance .senior-location{min-height:54px;padding:6px 10px;border-radius:14px;gap:7px}
+.app-shell .senior-at-glance .senior-location>svg{width:30px;height:30px;flex:none}
+.app-shell .senior-at-glance .senior-location strong{font-size:18px;line-height:1.3}.app-shell .senior-at-glance .senior-location small{font-size:12px}
+.app-shell .senior-at-glance .senior-location-hint{margin:0;font-size:13px;line-height:1.3}
+.app-shell .senior-at-glance .senior-home-content{padding:8px 12px;gap:7px}
+.app-shell .senior-at-glance .senior-demo-notice{padding:4px 8px;font-size:12px;line-height:1.3}
+.app-shell .senior-at-glance .senior-status{padding:9px 12px;border-radius:15px;gap:3px}
+.app-shell .senior-at-glance .senior-headline{font-size:26px;line-height:1.2;justify-content:flex-start}
+.app-shell .senior-at-glance .senior-action-line{font-size:18px;line-height:1.4}.app-shell .senior-at-glance .senior-caption{font-size:14px;line-height:1.35}
+.app-shell .senior-at-glance .senior-observations{margin:0}
+.app-shell .senior-at-glance .observation-name{font-size:16px}.app-shell .senior-at-glance .observation-band{font-size:14px}.app-shell .senior-at-glance .observation-summary-time{font-size:12px}
+.senior-main-actions,.glance-map-actions,.glance-facility-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.glance-map-button,.glance-shelter-button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:8px 10px;border:1px solid;border-radius:12px;font-size:17px;line-height:1.35;font-weight:800}
+.glance-map-button{background:#f5bf37;border-color:#b88518;color:#243b53}.glance-map-button:hover{background:#ffd268}
+.glance-shelter-button{background:#157347;border-color:#105d38;color:white}.glance-shelter-button:hover{background:#105d38}.glance-shelter-button:disabled{background:#e5e9e7;color:#53625b;border-color:#a1ada6}
+.app-shell .senior-main-actions button{min-height:50px;font-size:17px;padding:8px 6px}.senior-main-actions svg{flex:none;width:24px;height:24px}
+.app-shell .senior-at-glance .senior-main-actions .glance-map-button{background:#f5bf37;color:#243b53;border-color:#b88518;font-weight:800}
+.app-shell .senior-at-glance .senior-main-actions .glance-shelter-button{background:#157347;color:white;border-color:#105d38;font-weight:800}
+.app-shell .senior-at-glance .facility-status-note{font-size:13px;margin:0;line-height:1.3}
+.app-shell .senior-at-glance .senior-help-actions .senior-call-119{min-height:44px;padding:5px;margin:0;font-size:16px}.app-shell .senior-at-glance .senior-help-actions small{font-size:11px}
+.app-shell .senior-at-glance .official-alert-compact>summary{min-height:38px;font-size:14px;padding:7px 9px}
+
+.app-shell .map-at-glance{display:flex;flex-direction:column;gap:7px;padding:10px 12px;background:#f5f8fb;min-height:0;line-height:1.4}
+.app-shell .glance-map-header{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px}
+.glance-map-header>div{min-width:0;flex:1}.app-shell .glance-map-header h1{font-size:21px;line-height:1.25;margin:0}.glance-map-header p{font-size:14px;line-height:1.35;margin:3px 0 0;color:#243b53;font-weight:700}.glance-map-header small{font-size:12px;color:#526174}
+.app-shell .glance-map-header .current-region-button{min-height:46px;padding:8px;font-size:14px;white-space:nowrap;border-radius:12px;gap:5px;flex:none}.glance-map-header .current-region-button svg{width:19px;height:19px}
+.glance-map-layers{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.glance-map-layers button{min-height:44px;font-size:16px;font-weight:800;border-radius:10px;border:1.5px solid #b8c7d6;background:#fff;color:#243b53}
+.glance-map-layers button[aria-pressed=true]{background:#243b53;color:#fff;border-color:#243b53}
+.glance-map-layers button[data-layer=hazards]{border-color:#b3261e;color:#a2231e;background:#fff1f0}
+.glance-map-layers button[data-layer=hazards][aria-pressed=true]{background:#b3261e;color:white}
+.glance-map-layers button[data-layer=shelters]{border-color:#157347;color:#12643e;background:#edf8f1}
+.glance-map-layers button[data-layer=shelters][aria-pressed=true]{background:#157347;color:white}
+.app-shell .glance-map-canvas{height:clamp(160px,calc(100dvh - 590px),290px);min-height:160px;flex:none;overflow:hidden;border:1px solid #bacbda;border-radius:14px}
+.app-shell .glance-map-canvas .map-panel{height:100%;min-height:0}
+.app-shell .glance-map-legend{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px;font-size:12px;line-height:1.3;margin:0}
+.glance-map-legend span{display:flex;align-items:center;gap:4px}.glance-map-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}.legend-location{background:#2465e8}.legend-hazard{background:#b3261e}.legend-shelter{background:#157347}
+.glance-map-status{display:grid;gap:2px;background:#fff8e5;color:#6f5018;border-radius:8px;padding:5px 8px;font-size:12px;line-height:1.35}
+.glance-hazard-info,.glance-place-info{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:9px 10px;border:1px solid #bacbda;border-radius:12px;background:white;font-size:16px;line-height:1.3}
+.glance-place-info{display:block}.glance-hazard-info.has-hazard{border-color:#d66c64;background:#fff0ed;color:#a2231e}.glance-hazard-info strong{font-size:17px}.glance-hazard-info p,.glance-place-info p{font-size:15px;margin:3px 0 0;line-height:1.35;font-weight:650}
+.glance-pager{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:14px}.glance-pager button{min-height:44px;min-width:44px;display:grid;place-items:center;border:1px solid #b8c7d6;background:white;color:#243b53;border-radius:10px}.glance-pager button:disabled{opacity:.45}.glance-pager span{white-space:nowrap}
+.glance-map-actions button{font-size:16px;min-height:46px;padding:8px;margin:0;line-height:1.3;display:flex;justify-content:center;align-items:center;gap:6px}
+.glance-map-details{font-size:13px;color:#526174;line-height:1.5}.glance-map-details summary{min-height:40px;padding:9px 0;cursor:pointer}.glance-map-details p{margin:8px 0}
+.app-shell .map-pin.hazard-pin{color:#a2231e;border-color:#b3261e;background:#fff0ed}.app-shell .map-pin.shelter-pin{color:#fff;border-color:#157347;background:#157347}.app-shell .map-pin.shelter-pin.selected-pin{background:#105d38;border:2px solid #fff;outline:2px solid #105d38}
+
+.app-shell .shelters-at-glance{padding:12px;gap:9px;min-height:0}
+.app-shell .shelters-at-glance>header{gap:2px}.app-shell .shelters-at-glance h1{font-size:23px;line-height:1.3}.app-shell .shelters-at-glance>header p{font-size:15px;margin:0}
+.facility-pager{padding:0 3px}.facility-pager strong{font-size:18px}
+.app-shell .glance-facility-card{padding:14px;display:grid;gap:10px;border:1px solid #b8cbdc;border-radius:16px;background:white;box-shadow:none;margin:0}
+.app-shell .glance-facility-card .facility-title{gap:8px}.app-shell .glance-facility-card h2{font-size:21px;line-height:1.35}
+.glance-facility-facts{display:grid;gap:5px}.app-shell .glance-facility-facts p{font-size:16px;line-height:1.45;margin:0}.glance-facility-facts .senior-facility-state{padding:6px 9px}
+.app-shell .glance-facility-actions button{font-size:17px;min-height:50px;padding:8px 6px;line-height:1.35}
+.app-shell .glance-facility-actions{align-items:stretch}.app-shell .glance-facility-actions button{margin:0;align-self:stretch}
+.glance-facility-details{font-size:15px;line-height:1.5}.glance-facility-details summary{min-height:44px;padding:10px 0;cursor:pointer}.glance-facility-details p{margin:8px 0}
+.app-shell .glance-facility-footnote{font-size:14px;line-height:1.5;color:#526174;margin:0}
+.glance-facility-map{height:clamp(160px,calc(100dvh - 560px),240px);border:1px solid #bbcbd9;border-radius:12px;overflow:hidden}
+
+.app-shell .route-at-glance{padding-bottom:8px!important}
+.app-shell .route-at-glance .mobile-heading{padding:7px 12px;gap:8px;min-height:46px}.app-shell .route-at-glance .mobile-heading h1{font-size:21px}.app-shell .route-at-glance .mobile-heading button{min-height:44px;min-width:44px}.app-shell .route-at-glance .route-change-link{margin-left:auto;font-size:14px;text-decoration:underline}
+.app-shell .route-at-glance .route-sheet{padding:10px 12px;margin:0;border-radius:0;background:#f5f8fb}
+.app-shell .route-at-glance .transport-tabs{margin:0 0 8px;padding:3px}.app-shell .route-at-glance .transport-tabs button{min-height:44px;font-size:17px;padding:7px}
+.app-shell .route-at-glance .content-tablist{gap:4px;padding:3px}.app-shell .route-at-glance .content-tablist>[role=tab]{font-size:15px;min-height:44px;padding:7px 4px;gap:5px}
+.app-shell .route-at-glance .route-result{gap:7px!important;padding:9px 0 0}.app-shell .route-at-glance .route-destination{font-size:20px;line-height:1.3;margin:0}.app-shell .route-at-glance .route-facility-note{padding:5px 8px;font-size:12px;line-height:1.3;margin:0}
+.app-shell .route-at-glance .route-demo-badge{padding:4px 8px;margin:0;font-size:12px;line-height:1.3}
+.app-shell .route-at-glance .route-verdict{padding:10px;border-radius:12px;gap:8px;margin:0}.app-shell .route-at-glance .route-verdict strong{font-size:18px;line-height:1.3}.app-shell .route-at-glance .route-verdict p{font-size:14px;line-height:1.4;margin:3px 0 0}
+.app-shell .route-at-glance .route-metrics{padding:6px 10px;gap:10px}.app-shell .route-at-glance .route-metrics strong{font-size:23px}.app-shell .route-at-glance .route-metrics span{font-size:13px}
+.app-shell .route-at-glance .primary-button,.app-shell .route-at-glance .secondary-button{min-height:44px;font-size:16px;padding:9px;line-height:1.35;margin:0}
+.app-shell .route-at-glance .external-navigation{padding:0;margin:0}.app-shell .route-at-glance .external-navigation>p{font-size:12px;line-height:1.35;margin:4px 0}
+.app-shell .route-at-glance .route-checked-time{font-size:12px;line-height:1.3;margin:0}
+.app-shell .route-at-glance .route-metrics{margin:5px 0}
+.app-shell.senior-view .route-at-glance .mobile-heading{padding-block:7px}
+.app-shell.senior-view .route-at-glance .route-destination{font-size:21px}
+.app-shell.senior-view .route-at-glance .route-verdict strong{font-size:21px}
+.app-shell.senior-view .route-at-glance .route-verdict p{font-size:16px;line-height:1.4}
+.app-shell.senior-view .route-at-glance .route-facility-note{font-size:14px}
+.app-shell.senior-view .route-at-glance .route-checked-time{font-size:12px}
+.app-shell.senior-view .route-at-glance .route-result .primary-button,.app-shell.senior-view .route-at-glance .route-result .secondary-button{min-height:48px;font-size:18px;line-height:1.35}
+.app-shell.senior-view .route-at-glance .external-navigation>p{font-size:13px;line-height:1.3}
+.app-shell .route-at-glance .content-tabs{gap:6px}
+.app-shell .route-at-glance .route-metrics{margin:0}
+.app-shell .route-at-glance .route-result{padding-top:5px}
+.app-shell.senior-view .route-at-glance .mobile-heading{padding-block:4px}
+.route-destination-mini{font-size:18px;font-weight:800;margin:8px 0}.glance-route-map{height:clamp(180px,calc(100dvh - 560px),340px);border-radius:14px;overflow:hidden;border:1px solid #bacbda}.glance-route-note{font-size:13px;margin:8px 0;color:#705013}
+.app-shell .route-at-glance .walk-handoff{padding:10px 0;display:grid;gap:8px}.app-shell .route-at-glance .walk-handoff h3{font-size:20px;margin:0}.app-shell .route-at-glance .walk-handoff p{margin:0;line-height:1.45}.app-shell .route-at-glance .walk-handoff .handoff-ack{font-size:15px;line-height:1.5}
+@container(max-width:350px){.observation-line{grid-template-columns:94px 70px minmax(0,1fr);gap:4px;padding:7px 6px}.observation-line>strong{font-size:22px}.observation-band{font-size:12px}.app-shell .senior-at-glance .observation-name{font-size:14px}.app-shell .senior-at-glance .observation-band{font-size:12px}.glance-map-header p{font-size:13px}.app-shell .glance-map-header .current-region-button{font-size:12px;padding:7px 6px}}
+
+/* Citizen refinement: compact, legible warnings and a shared nearest-facility card. */
+.app-shell .senior-at-glance .senior-headline{font-size:34px;line-height:1.12;justify-content:center;gap:8px}
+.app-shell .senior-at-glance .senior-headline>svg{width:34px;height:34px;flex:none}
+.app-shell .senior-at-glance .senior-status{padding:8px 10px;gap:4px}
+.app-shell .senior-at-glance .senior-action-line{font-size:17px;line-height:1.35;text-align:center}
+.app-shell .current-situation.elevated{border:1.5px solid #df7469;background:#fff0ed;padding:10px 12px;gap:4px}
+.app-shell .current-situation.elevated .current-situation-heading{justify-content:center;gap:8px}
+.app-shell .current-situation.elevated h2,.app-shell .home-tabbed[data-home-tab=observations] .current-situation.elevated h2{font-size:29px;font-weight:900;line-height:1.15;color:#b3261e}
+.app-shell .current-situation.elevated .current-action{text-align:center;font-size:16px;font-weight:750;line-height:1.4}
+.app-shell .current-situation.elevated .current-flags{justify-content:center}
+.app-shell .facility-browser{display:flex;flex-direction:column;background:#f5f8fb}
+.app-shell .facility-browser>header h1{margin:0}.app-shell .facility-browser>header p{color:#526174;font-size:14px}
+.app-shell .facility-browser .facility-title{display:flex;align-items:center}.app-shell .facility-browser h2{margin:0}
+.app-shell .facility-browser .senior-demo-notice{margin:0;padding:5px 9px;border:1px solid #e5b646;border-radius:10px;background:#fff7df;color:#795214;font-size:12px;line-height:1.4}
+.app-shell .facility-browser .glance-facility-details{border-top:1px solid #e1e8ef}.app-shell .facility-browser .glance-facility-facts .senior-facility-state{padding:0;font-weight:750}
+.app-shell .facility-browser .glance-facility-map .map-panel{height:100%;min-height:0}
+.route-help-summary dl{margin:0;display:grid;gap:10px}.route-help-summary dl>div{display:grid;grid-template-columns:65px 1fr;gap:8px}.route-help-summary dt{font-weight:800}.route-help-summary dd{margin:0;line-height:1.5}.route-help-summary details{margin-top:12px;border-top:1px solid #dce5ee;padding-top:8px}.route-help-summary summary{min-height:44px;padding:10px 0;cursor:pointer}.route-help-summary p,.route-help-summary li{font-size:14px;line-height:1.5}
+.app-shell .glance-route-map{height:clamp(240px,calc(100dvh - 450px),390px)}
+.app-shell .glance-route-map .map-panel{height:100%;min-height:0}
+.route-map-source{position:absolute;z-index:6;top:8px;left:9px;right:9px;padding:7px 10px;border:1px solid #afd0bf;border-radius:10px;background:rgba(255,255,255,.97);color:#185b3c;display:grid;gap:2px;pointer-events:none}
+.route-map-source strong{font-size:14px}.route-map-source span{font-size:12px;line-height:1.35}.route-map-source.synthetic{background:#fff8e7;border-color:#cfa958;color:#795214}
+.route-map-fit{position:absolute;left:10px;bottom:10px;z-index:6;border:1px solid #718798;background:white;border-radius:10px;padding:8px 12px;min-height:42px;color:#243b53;font-size:14px;font-weight:750}
+.app-shell .route-map-focus .route-endpoint-pin{border:2px solid white;box-shadow:0 2px 6px #243b5344;border-radius:18px;font-size:13px;font-weight:800;padding:6px 11px;color:white;background:#243b53}
+.app-shell .route-map-focus .route-endpoint-pin.route-finish{background:#157347}
+
+.app-shell .facility-browser h1,.app-shell .facility-browser h2{font-weight:800}
+.app-shell .route-at-glance .content-tablist{margin-bottom:0}
+.app-shell .route-at-glance .content-tabpanel{gap:6px}
+.app-shell .route-at-glance .route-destination-mini{margin:2px 0;font-size:17px}
+.app-shell .route-at-glance .glance-route-note{margin:2px 0}
+.app-shell .senior-at-glance .observation-forecast-value:not(.is-range){white-space:nowrap;font-size:22px}
+.app-shell .senior-at-glance:has(.senior-demo-notice) .observation-summary-time{display:none}
+.app-shell .senior-at-glance .senior-home-content{gap:5px}
+.app-shell .senior-at-glance .official-alert-compact{margin-top:0}
+.app-shell .senior-at-glance .observation-line{grid-template-columns:94px 82px minmax(0,1fr)}.app-shell .senior-at-glance .observation-forecast-value:not(.is-range){font-size:20px}

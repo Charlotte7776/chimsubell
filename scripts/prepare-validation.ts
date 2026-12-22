@@ -1,0 +1,48 @@
+import { mkdir, writeFile, readFile } from 'node:fs/promises';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { ingestManifest, type IngestManifest } from './lib/ingestion';
+import { evaluateExperiment, reportMarkdown } from '../src/validation/evaluation';
+import { DATA_VERSION, type Experiment, type EvidenceBundle } from '../src/validation/schema';
+const app=resolve(dirname(fileURLToPath(import.meta.url)),'..'),root=resolve(app,'../../..');
+const fixtures=resolve(app,'tests/fixtures/validation'),out=resolve(root,'07_검증_보고서/자동검증_2026-09-07');
+await mkdir(fixtures,{recursive:true});await mkdir(out,{recursive:true});
+const write=async(path:string,value:unknown)=>writeFile(path,typeof value==='string'?value:JSON.stringify(value,null,2));
+const at=(hm:string)=>`2026-08-17T${hm}:00+09:00`;
+const defaults={eventId:'synthetic-geoje-validation',areaId:'gohyeon-test',region:'geoje',source:'RainPath 합성 동작 시험',license:'시험용 자체 생성',verified:true,synthetic:true,timePrecision:'exact' as const};
+const point={type:'Point',coordinates:[128.619,34.886]};
+const polygon={type:'Polygon',coordinates:[[[128.617,34.885],[128.621,34.885],[128.621,34.887],[128.617,34.887],[128.617,34.885]]]};
+const feature=(id:string,geometry:any,properties:any)=>({type:'Feature',geometry,properties:{id,...properties}});
+const collection=(features:any[])=>({type:'FeatureCollection',features});
+await write(resolve(fixtures,'flood.geojson'),collection([feature('flood-main',polygon,{startAt:at('10:00'),endAt:at('11:00'),availableAt:at('10:10'),depthM:.3})]));
+await write(resolve(fixtures,'dry.geojson'),collection([feature('dry-before',polygon,{startAt:at('09:00'),endAt:at('10:00'),availableAt:at('12:00')})]));
+await write(resolve(fixtures,'closures.geojson'),collection([feature('closure-west',{type:'LineString',coordinates:[[128.614,34.888],[128.614,34.889]]},{areaId:'roads',startAt:at('10:20'),endAt:at('11:00'),availableAt:at('10:20')})]));
+const nodes={a:[128.614,34.886],b:[128.624,34.886],c:[128.614,34.891],d:[128.624,34.891]};
+await write(resolve(fixtures,'roads.geojson'),collection([['direct','a','b'],['west','a','c'],['north','c','d'],['east','d','b']].map(([id,from,to])=>feature(id,{type:'LineString',coordinates:[nodes[from],nodes[to]]},{from,to,direction:'both',startAt:at('00:00'),endAt:at('23:59'),availableAt:at('00:00')}))));
+const times=['09:00','09:20','09:40','10:00','10:20','10:40'],values=[0,0,85,85,0,null];
+const csv=['id,startAt,availableAt,validAt,metric,value,lng,lat'];
+times.forEach((time,i)=>{
+  csv.push(`rain-${i},${at(time)},${at(time)},,rain1h,${values[i]??''},128.619,34.886`);
+  csv.push(`forecast-${i},${at(time)},${at(time)},${new Date(Date.parse(at(time))+3600000).toISOString()},forecast1h,${values[i]??''},128.619,34.886`);
+  csv.push(`traffic-${i},${at(time)},${at(time)},,trafficCoverage,1,128.619,34.886`);
+});
+await write(resolve(fixtures,'observations.csv'),csv.join('\n'));
+const manifest:IngestManifest={version:1,layers:[['flood.geojson','flood'],['dry.geojson','dry'],['closures.geojson','closure'],['roads.geojson','road'],['observations.csv','observation']].map(([file,kind])=>({file,kind:kind as any,crs:'EPSG:4326',defaults}))};
+await write(resolve(fixtures,'manifest.json'),manifest);
+const experiment:Experiment={version:1,title:'거제 합성 사건 · 수용/평가/도로 검증',cutoff:65,frozenAt:'2026-09-07T00:00:00Z',trainEventIds:[],testEventIds:[defaults.eventId],lookbackMinutes:60,
+  samples:times.map(time=>({eventId:defaults.eventId,areaId:defaults.areaId,at:at(time),location:point.coordinates})),
+  routeCases:[['normal','09:00',true],['delayed-flood-report','10:05',true],['detour','10:10',true],['all-blocked','10:25',true],['outage','09:20',false]].map(([id,time,complete])=>({id:String(id),eventId:defaults.eventId,at:at(String(time)),originNode:'a',destinationNode:'b',controlsComplete:!!complete,controlsCheckedAt:at(String(time))}))};
+await write(resolve(fixtures,'experiment.json'),experiment);
+const bundle=await ingestManifest(resolve(fixtures,'manifest.json'));
+if(bundle.rejected.length)throw new Error(JSON.stringify(bundle.rejected));
+const report=evaluateExperiment(bundle,experiment);
+await write(resolve(app,'public/data/validation-demo.json'),{bundle,experiment,report});
+await write(resolve(out,'합성시험_정규화.json'),bundle);await write(resolve(out,'합성시험_설정.json'),experiment);
+await write(resolve(out,'합성시험_결과.json'),report);await write(resolve(out,'합성시험_결과.md'),reportMarkdown(report));
+const replay=JSON.parse(await readFile(resolve(app,'public/data/geoje-replay.v1.json'),'utf8'));
+const historicalBundle:EvidenceBundle={version:DATA_VERSION,generatedAt:new Date().toISOString(),records:[],files:[],rejected:[],warnings:['현재 확보된 과거 RF는 누적 방식 미확인, 과거 수위는 시점별 기준/유역 연결 미확인. 관측 재생에만 사용합니다.','실제 침수/비침수 정답과 과거 도로망은 미확보입니다.']};
+const actualExperiment:Experiment={version:1,title:'거제 2024·2026 확보자료의 성능 평가 가능성',cutoff:65,frozenAt:experiment.frozenAt,trainEventIds:[],testEventIds:replay.events.map((e:any)=>e.id),lookbackMinutes:60,routeCases:[],samples:replay.events.flatMap((e:any)=>e.frames.map((f:any)=>({eventId:e.id,areaId:'dokbong-unverified',at:f.at,location:point.coordinates})))};
+const actual=evaluateExperiment(historicalBundle,actualExperiment);
+await write(resolve(out,'실자료_평가가능성.json'),actual);await write(resolve(out,'실자료_평가가능성.md'),reportMarkdown(actual));
+await write(resolve(app,'public/data/validation-actual.json'),actual);
+console.log(JSON.stringify({fixtures,output:out,synthetic:report.synthetic,routes:report.routeSummary,actual:actual.actual}));

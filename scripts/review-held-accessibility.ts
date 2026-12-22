@@ -1,0 +1,20 @@
+import fs from 'node:fs';import path from 'node:path';
+import {normalizeIdentityText,normalizeAccessibilityAddress,explicitRoadAddress} from '../src/validation/shelterAccessibilityJoin';
+import {resolveFacilityRegion} from '../src/server/facilityRegionResolver';
+const out=path.resolve('../../../output/national-completion-20261025');
+const rows=JSON.parse(fs.readFileSync('../../../output/incheon-accessibility-join-20261025/source-rows.json','utf8'));
+const old=JSON.parse(fs.readFileSync('../../../output/incheon-accessibility-join-20261025/join-review.json','utf8'));
+const snapshot=JSON.parse(fs.readFileSync('data/shelters-national.json','utf8'));
+const decisions=old.decisions.filter((r:any)=>r.status==='held').map((d:any)=>{
+ const row=rows.find((r:any)=>r.sourceRow===d.sourceRow),named=snapshot.items.filter((t:any)=>normalizeIdentityText(t.name)===normalizeIdentityText(row.name));
+ const sourceKey=normalizeAccessibilityAddress(row.address);
+ const exact=named.filter((t:any)=>[t.address,t.roadAddress,t.lotAddress].some(a=>typeof a==='string'&&normalizeAccessibilityAddress(a)===sourceKey));
+ const sourceParcel=/\s[가-힣0-9]+(?:동|가|리)\s+(?:산\s*)?\d+(?:-\d+)?$/.test(row.address)&&!explicitRoadAddress(row.address);
+ const numericSuffixCandidates=named.filter((t:any)=>[t.address,t.roadAddress,t.lotAddress].some(a=>typeof a==='string'&&normalizeAccessibilityAddress(a).startsWith(sourceKey)&&/^\d/.test(normalizeAccessibilityAddress(a).slice(sourceKey.length))));
+ let category=!named.length?'name_not_corroborated':sourceParcel?'parcel_address_not_road':d.reason==='source_identity_or_district_incomplete'?'building_or_address_qualifier':named.some((t:any)=>!normalizeAccessibilityAddress(t.lotAddress||t.address).startsWith(normalizeIdentityText('인천광역시'+row.district)))?'historic_district_or_address_scope_differs':numericSuffixCandidates.length?'numeric_components_concatenated_no_inferred_split':named.length>1?'multiple_named_candidates':'full_address_not_corroborated';
+ if(exact.length===1)category='exact_full_original_address_candidate';
+ return {...d,category,exactOriginalCandidateIds:exact.map((t:any)=>t.id),exactCandidateRegion:exact.length===1?resolveFacilityRegion(exact[0],'2026-10-25').status:null};
+});
+const categories=decisions.reduce((r:any,d:any)=>(r[d.category]=(r[d.category]??0)+1,r),{});
+fs.writeFileSync(out+'/held-review.json',JSON.stringify({originalHeld:321,categories,decisions,geocoding:false,inferredHouseNumbers:false},null,2));
+console.log(JSON.stringify({originalHeld:decisions.length,categories,exactOriginalAddressCandidates:decisions.filter((d:any)=>d.category==='exact_full_original_address_candidate').map((d:any)=>({sourceRow:d.sourceRow,targetId:d.exactOriginalCandidateIds[0],region:d.exactCandidateRegion}))}));
